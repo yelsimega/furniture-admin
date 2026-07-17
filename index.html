@@ -1,0 +1,2327 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FurnituRius - Admin Dashboard & Website Furniture</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Google Fonts for premium typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: {
+                            50: '#fdf8f5',
+                            100: '#f7ebe1',
+                            200: '#edd5c3',
+                            500: '#8c6239', /* Luxury Warm Bronze/Brown */
+                            600: '#734f2d',
+                            700: '#5c3e21',
+                            800: '#452e18',
+                        },
+                        dark: '#141210'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom Premium styling & scrollbars */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #fdfbf7;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(135deg, #8c6239, #b07a4a);
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #734f2d;
+        }
+        .sidebar-transition {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .admin-shell {
+            background:
+                radial-gradient(circle at top left, rgba(140, 98, 57, 0.16), transparent 32%),
+                linear-gradient(135deg, #fcf7ef 0%, #f8efe6 45%, #f5ede6 100%);
+        }
+        .admin-shell::before,
+        .admin-shell::after {
+            content: "";
+            position: fixed;
+            pointer-events: none;
+            z-index: 0;
+            border-radius: 9999px;
+            filter: blur(40px);
+            opacity: 0.35;
+        }
+        .admin-shell::before {
+            width: 280px;
+            height: 280px;
+            top: -60px;
+            right: -40px;
+            background: rgba(140, 98, 57, 0.14);
+        }
+        .admin-shell::after {
+            width: 220px;
+            height: 220px;
+            bottom: 40px;
+            left: 180px;
+            background: rgba(181, 135, 88, 0.16);
+        }
+        .admin-shell header {
+            background: linear-gradient(135deg, rgba(255,255,255,0.96), rgba(255,250,244,0.94));
+            backdrop-filter: blur(18px);
+            box-shadow: 0 14px 40px rgba(140, 98, 57, 0.12);
+        }
+        .admin-shell aside {
+            background: linear-gradient(180deg, rgba(255,255,255,0.97), rgba(255,250,244,0.95));
+            backdrop-filter: blur(14px);
+        }
+        .admin-shell .bg-white {
+            background: linear-gradient(135deg, rgba(255,255,255,0.98), rgba(255,252,248,0.98));
+            box-shadow: 0 16px 40px rgba(20, 18, 16, 0.06);
+            border: 1px solid rgba(140, 98, 57, 0.08);
+        }
+        .admin-shell .bg-gray-50 {
+            background: linear-gradient(135deg, #f8f1e7, #f4ece2);
+        }
+        .admin-shell .sidebar-btn:hover {
+            transform: translateX(2px);
+            box-shadow: 0 10px 20px rgba(140, 98, 57, 0.08);
+        }
+        .admin-shell .rounded-2xl,
+        .admin-shell .rounded-3xl {
+            backdrop-filter: blur(6px);
+        }
+    </style>
+</head>
+<body class="admin-shell bg-[#faf8f5] font-sans text-gray-800 flex flex-col min-h-screen pt-[73px]">
+
+    <!-- TOP NAVIGATION BAR -->
+    <header class="bg-white/90 backdrop-blur-xl border-b border-primary-100/60 fixed top-0 left-0 right-0 z-40 w-full shadow-[0_12px_35px_rgba(140,98,57,0.12)]">
+        <div class="px-6 py-4 flex items-center justify-between">
+            <!-- Left Header -->
+            <div class="flex items-center gap-4">
+                <!-- Hamburger Menu Button (Mobile & Desktop Sidebar Toggle) -->
+                <button onclick="toggleSidebar()" class="p-2 hover:bg-gray-100 rounded-xl transition duration-200 text-gray-600 focus:outline-none" aria-label="Toggle Sidebar">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                    </svg>
+                </button>
+                
+                <!-- Brand -->
+                <div class="flex items-center gap-3">
+                    <div class="bg-primary-500 text-white p-2 rounded-xl shadow-md shadow-primary-500/20">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+                        </svg>
+                    </div>
+                    <div>
+                        <h1 class="text-xl font-extrabold text-dark tracking-tight leading-none">FurnituRius</h1>
+                        <span class="text-[10px] text-primary-500 font-bold uppercase tracking-wider">Website pengelola bisnis furniture</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Profile / Actions -->
+            <div class="flex items-center gap-3">
+                <div class="text-right hidden sm:block">
+                    <p class="text-sm font-bold text-gray-800">Yelsi Mega Arius</p>
+                    <p class="text-xs text-primary-500 font-medium">Owner FurnituRius</p>
+                </div>
+                <div class="w-10 h-10 rounded-full bg-gradient-to-tr from-primary-600 to-primary-500 text-white flex items-center justify-center font-bold shadow-md shadow-primary-500/30">
+                    YMA
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN BODY CONTAINER WITH COLLAPSIBLE SIDEBAR & CONTENT -->
+    <div class="flex flex-1 relative overflow-hidden">
+        
+        <!-- SIDEBAR NAVIGATION (COLLAPSIBLE) -->
+        <aside id="sidebar" class="sidebar-transition w-64 bg-white/95 border-r border-primary-100/70 flex-shrink-0 fixed top-[73px] left-0 h-[calc(100vh-73px)] z-30 p-4 flex flex-col justify-between shadow-[0_20px_40px_rgba(140,98,57,0.09)] translate-x-0">
+            <div class="space-y-5">
+                <!-- Navigation Group -->
+                <div class="rounded-2xl border border-gray-100 bg-gray-50/80 p-2 shadow-sm">
+                    <p id="sidebar-meta-title" class="text-[10px] font-bold text-gray-400 uppercase tracking-widest px-3 mb-2">Menu Admin</p>
+                    <nav class="space-y-1.5">
+                        <!-- Dashboard Button -->
+                        <button onclick="switchTab('dashboard')" id="btn-dashboard" class="sidebar-btn w-full flex items-center gap-3 px-3 py-3 rounded-xl text-sm font-medium transition duration-200 bg-primary-500 text-white shadow-md shadow-primary-500/20">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v4a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v4a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v4a2 2 0 01-2 2H6a2 2 0 01-2-2v-4zM14 16a2 2 0 012-2h2a2 2 0 012 2v4a2 2 0 01-2 2h-2a2 2 0 01-2-2v-4z" />
+                            </svg>
+                            <span class="sidebar-text opacity-100 transition duration-200 whitespace-nowrap">Dashboard</span>
+                        </button>
+
+                        <!-- Produk Button -->
+                        <button onclick="switchTab('produk')" id="btn-produk" class="sidebar-btn w-full flex items-center gap-3 px-3 py-3 rounded-xl text-sm font-medium transition duration-200 text-gray-600 hover:bg-primary-50 hover:text-primary-600">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
+                            </svg>
+                            <span class="sidebar-text opacity-100 transition duration-200 whitespace-nowrap">Katalog & Stok Produk</span>
+                        </button>
+
+                        <!-- Pelanggan Button -->
+                        <button onclick="switchTab('pelanggan')" id="btn-pelanggan" class="sidebar-btn w-full flex items-center gap-3 px-3 py-3 rounded-xl text-sm font-medium transition duration-200 text-gray-600 hover:bg-primary-50 hover:text-primary-600">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0z" />
+                            </svg>
+                            <span class="sidebar-text opacity-100 transition duration-200 whitespace-nowrap">Data Pelanggan</span>
+                        </button>
+
+                        <!-- Penjualan Button -->
+                        <button onclick="switchTab('penjualan')" id="btn-penjualan" class="sidebar-btn w-full flex items-center gap-3 px-3 py-3 rounded-xl text-sm font-medium transition duration-200 text-gray-600 hover:bg-primary-50 hover:text-primary-600">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
+                            </svg>
+                            <span class="sidebar-text opacity-100 transition duration-200 whitespace-nowrap">Data Penjualan</span>
+                        </button>
+
+                        <!-- Laporan Button -->
+                        <button onclick="switchTab('laporan')" id="btn-laporan" class="sidebar-btn w-full flex items-center gap-3 px-3 py-3 rounded-xl text-sm font-medium transition duration-200 text-gray-600 hover:bg-primary-50 hover:text-primary-600">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V15a2 2 0 01-2 2z" />
+                            </svg>
+                            <span class="sidebar-text opacity-100 transition duration-200 whitespace-nowrap">Laporan Keuangan & HPP</span>
+                        </button>
+
+                    </nav>
+                </div>
+            </div>
+
+        </aside>
+
+        <!-- MAIN DYNAMIC CONTENT CONTAINER -->
+        <main class="flex-1 p-6 md:p-8 pb-24 md:pb-8 overflow-y-auto w-full max-w-7xl mx-auto md:ml-64 relative">
+            
+            <!-- POPUP ALERTS / NOTIFICATIONS CONTAINER -->
+            <div id="toast" class="hidden fixed bottom-6 right-6 bg-gradient-to-r from-emerald-600 to-teal-500 text-white px-5 py-4 rounded-2xl shadow-xl flex items-center gap-3 z-50 animate-bounce">
+                <div class="bg-white/25 p-1 rounded-lg">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                        <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+                    </svg>
+                </div>
+                <span id="toast-message" class="text-sm font-bold">Aksi berhasil dijalankan!</span>
+            </div>
+
+            <!-- ================= PAGE 1: DASHBOARD ================= -->
+            <section id="page-dashboard" class="space-y-6">
+                <!-- Header -->
+                <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+                    <div>
+                        <h2 class="text-2xl font-extrabold text-dark tracking-tight">Dashboard Bisnis Furniture</h2>
+                        <p class="text-sm text-gray-500">Operasional, pendapatan, dan alur stok.</p>
+                    </div>
+                    <div class="text-xs bg-emerald-50 text-emerald-700 border border-emerald-100 font-bold px-3 py-1.5 rounded-lg flex items-center gap-1.5 shadow-sm">
+                        <span class="h-2 w-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                        Sistem Berjalan Normal
+                    </div>
+                </div>
+
+                <!-- Stats Cards Grid -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <!-- Penjualan Hari Ini -->
+                    <div class="bg-white p-5 rounded-2xl shadow-sm border border-gray-100 hover:shadow-md transition duration-200 flex items-center justify-between">
+                        <div>
+                            <p class="text-xs font-bold text-gray-400 uppercase tracking-wider">Penjualan Hari Ini</p>
+                            <h3 class="text-xl font-black text-dark mt-1" id="stat-sales-today">Rp 12.850.000</h3>
+                            <span class="text-green-600 text-xs font-bold flex items-center gap-1 mt-1">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M12 7a1 1 0 110-2h5a1 1 0 011 1v5a1 1 0 11-2 0V8.414l-4.293 4.293a1 1 0 01-1.414 0L8 10.414l-4.293 4.293a1 1 0 01-1.414-1.414l5-5a1 1 0 011.414 0L11 10.586 14.586 7H12z" clip-rule="evenodd"/></svg>
+                                +14% dari kemarin
+                            </span>
+                        </div>
+                        <div class="p-3.5 bg-amber-50 text-primary-600 rounded-2xl">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                        </div>
+                    </div>
+
+                    <!-- Total Pelanggan -->
+                    <div class="bg-white p-5 rounded-2xl shadow-sm border border-gray-100 hover:shadow-md transition duration-200 flex items-center justify-between">
+                        <div>
+                            <p class="text-xs font-bold text-gray-400 uppercase tracking-wider">Total Pelanggan</p>
+                            <h3 class="text-xl font-black text-dark mt-1" id="stat-customers">38 Pelanggan</h3>
+                            <span class="text-green-600 text-xs font-bold flex items-center gap-1 mt-1">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M12 7a1 1 0 110-2h5a1 1 0 011 1v5a1 1 0 11-2 0V8.414l-4.293 4.293a1 1 0 01-1.414 0L8 10.414l-4.293 4.293a1 1 0 01-1.414-1.414l5-5a1 1 0 011.414 0L11 10.586 14.586 7H12z" clip-rule="evenodd"/></svg>
+                                +3 pelanggan baru
+                            </span>
+                        </div>
+                        <div class="p-3.5 bg-blue-50 text-blue-600 rounded-2xl">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2" /></svg>
+                        </div>
+                    </div>
+
+                    <!-- Total Produk Furniture -->
+                    <div class="bg-white p-5 rounded-2xl shadow-sm border border-gray-100 hover:shadow-md transition duration-200 flex items-center justify-between">
+                        <div>
+                            <p class="text-xs font-bold text-gray-400 uppercase tracking-wider">Koleksi Furniture</p>
+                            <h3 class="text-xl font-black text-dark mt-1" id="stat-products">12 Furniture</h3>
+                            <span class="text-primary-500 text-xs font-bold block mt-1">4 Kategori Utama</span>
+                        </div>
+                        <div class="p-3.5 bg-emerald-50 text-emerald-600 rounded-2xl">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4" /></svg>
+                        </div>
+                    </div>
+
+                    <!-- Total Transaksi -->
+                    <div class="bg-white p-5 rounded-2xl shadow-sm border border-gray-100 hover:shadow-md transition duration-200 flex items-center justify-between">
+                        <div>
+                            <p class="text-xs font-bold text-gray-400 uppercase tracking-wider">Total Transaksi</p>
+                            <h3 class="text-xl font-black text-dark mt-1" id="stat-transactions">184 Selesai</h3>
+                            <span class="text-purple-600 text-xs font-bold block mt-1">100% Sukses Dikirim</span>
+                        </div>
+                        <div class="p-3.5 bg-purple-50 text-purple-600 rounded-2xl">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7" /></svg>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Main Dashboard Grid -->
+                <div class="grid grid-cols-1 xl:grid-cols-3 gap-6">
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 xl:col-span-2">
+                        <div class="flex items-center justify-between mb-4">
+                            <div>
+                                <h4 class="font-extrabold text-gray-800">Grafik Penjualan Bulanan</h4>
+                                <p class="text-xs text-gray-400">Tren omzet, order, dan performa furniture selama 2026.</p>
+                            </div>
+                            <span class="text-xs bg-gray-100 text-gray-600 px-3 py-1.5 rounded-lg font-bold">Tahun 2026</span>
+                        </div>
+                        <div class="relative h-64 w-full">
+                            <canvas id="salesChart"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 space-y-4">
+                        <div>
+                            <p class="text-xs font-bold uppercase tracking-[0.35em] text-primary-500">Ringkasan Penjualan</p>
+                            <h4 class="text-xl font-black text-dark mt-2">Target penjualan furniture minggu ini</h4>
+                            <p class="text-sm text-gray-500 mt-1">Pantau omzet, order masuk, dan status pembayaran dengan cepat.</p>
+                        </div>
+                        <div class="space-y-3 text-sm">
+                            <div class="rounded-2xl bg-emerald-50 border border-emerald-100 p-4">
+                                <div class="flex items-center justify-between text-emerald-700 font-bold"><span>Omzet</span><span>Rp 89,35 jt</span></div>
+                                <p class="text-xs text-emerald-700/80 mt-1">+18% dibanding bulan lalu</p>
+                            </div>
+                            <div class="rounded-2xl bg-amber-50 border border-amber-100 p-4">
+                                <div class="flex items-center justify-between text-amber-700 font-bold"><span>Order Masuk</span><span>24 order</span></div>
+                                <p class="text-xs text-amber-700/80 mt-1">5 order menunggu konfirmasi</p>
+                            </div>
+                            <div class="rounded-2xl bg-blue-50 border border-blue-100 p-4">
+                                <div class="flex items-center justify-between text-blue-700 font-bold"><span>Piutang / Belum Lunas</span><span>Rp 12,8 jt</span></div>
+                                <p class="text-xs text-blue-700/80 mt-1">2 pelanggan menunggu pembayaran</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 xl:grid-cols-3 gap-6">
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 xl:col-span-2">
+                        <div class="flex items-center justify-between mb-4">
+                            <div>
+                                <h4 class="font-extrabold text-gray-800">Produk Terlaris & Kategori</h4>
+                                <p class="text-xs text-gray-400">Furniture yang paling sering dibeli pelanggan.</p>
+                            </div>
+                            <span class="text-xs bg-primary-50 text-primary-700 px-3 py-1.5 rounded-lg font-bold">Top 3</span>
+                        </div>
+                        <div class="space-y-3">
+                            <div class="rounded-2xl border border-gray-100 p-4 flex items-center justify-between gap-4">
+                                <div>
+                                    <p class="text-sm font-extrabold text-gray-800">Sofa Minimalis Chester</p>
+                                    <p class="text-xs text-gray-500">Sofa & Kursi · 18 transaksi</p>
+                                </div>
+                                <span class="text-sm font-black text-primary-700">Rp 75,6 jt</span>
+                            </div>
+                            <div class="rounded-2xl border border-gray-100 p-4 flex items-center justify-between gap-4">
+                                <div>
+                                    <p class="text-sm font-extrabold text-gray-800">Kasur Tidur</p>
+                                    <p class="text-xs text-gray-500">Kasur · 12 transaksi</p>
+                                </div>
+                                <span class="text-sm font-black text-primary-700">Rp 54,2 jt</span>
+                            </div>
+                            <div class="rounded-2xl border border-gray-100 p-4 flex items-center justify-between gap-4">
+                                <div>
+                                    <p class="text-sm font-extrabold text-gray-800">Lemari Sliding Door</p>
+                                    <p class="text-xs text-gray-500">Lemari · 9 transaksi</p>
+                                </div>
+                                <span class="text-sm font-black text-primary-700">Rp 28,8 jt</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 space-y-4">
+                        <div>
+                            <h4 class="font-extrabold text-gray-800">Status Stok & Pengiriman</h4>
+                            <p class="text-xs text-gray-400">Peringatan cepat untuk stok yang butuh perhatian.</p>
+                        </div>
+                        <div class="space-y-3 text-sm">
+                            <div class="rounded-2xl bg-red-50 border border-red-100 p-4">
+                                <p class="font-bold text-red-700">Stok menipis</p>
+                                <p class="text-xs text-red-700/80 mt-1">Tempat Tidur Queen Size hanya tersisa 4 unit.</p>
+                            </div>
+                            <div class="rounded-2xl bg-amber-50 border border-amber-100 p-4">
+                                <p class="font-bold text-amber-700">Pengiriman hari ini</p>
+                                <p class="text-xs text-amber-700/80 mt-1">7 paket sedang dalam proses pengiriman ke pelanggan.</p>
+                            </div>
+                            <div class="rounded-2xl bg-emerald-50 border border-emerald-100 p-4">
+                                <p class="font-bold text-emerald-700">Pembayaran masuk</p>
+                                <p class="text-xs text-emerald-700/80 mt-1">12 transaksi sudah lunas hari ini.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 xl:grid-cols-2 gap-6">
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
+                        <div class="flex items-center justify-between mb-4">
+                            <div>
+                                <h4 class="font-extrabold text-gray-800">Aktivitas Penjualan Terbaru</h4>
+                                <p class="text-xs text-gray-400">Riwayat transaksi yang baru masuk ke sistem.</p>
+                            </div>
+                            <span class="text-xs bg-gray-100 text-gray-600 px-3 py-1.5 rounded-lg font-bold">Live</span>
+                        </div>
+                        <div class="space-y-3 text-sm">
+                            <div class="flex items-start justify-between border-b border-gray-100 pb-3">
+                                <div>
+                                    <p class="font-bold text-gray-800">Yelsi Mega Arius</p>
+                                    <p class="text-xs text-gray-500">Sofa Minimalis Chester · 2 unit · Transfer BCA</p>
+                                </div>
+                                <span class="text-xs text-emerald-700 font-bold">Lunas</span>
+                            </div>
+                            <div class="flex items-start justify-between border-b border-gray-100 pb-3">
+                                <div>
+                                    <p class="font-bold text-gray-800">Selisa</p>
+                                    <p class="text-xs text-gray-500">Kasur Tidur · 1 unit · Kartu Kredit</p>
+                                </div>
+                                <span class="text-xs text-amber-700 font-bold">Menunggu</span>
+                            </div>
+                            <div class="flex items-start justify-between">
+                                <div>
+                                    <p class="font-bold text-gray-800">Kevin Nanda</p>
+                                    <p class="text-xs text-gray-500">Lemari Sliding Door · 1 unit · COD</p>
+                                </div>
+                                <span class="text-xs text-emerald-700 font-bold">Lunas</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
+                        <div class="flex items-center justify-between mb-4">
+                            <div>
+                                <h4 class="font-extrabold text-gray-800">Kinerja Pelanggan</h4>
+                                <p class="text-xs text-gray-400">Pelanggan yang paling aktif dan nilai belanja mereka.</p>
+                            </div>
+                            <span class="text-xs bg-emerald-50 text-emerald-700 px-3 py-1.5 rounded-lg font-bold">Premium</span>
+                        </div>
+                        <div class="space-y-3 text-sm">
+                            <div class="rounded-2xl bg-gray-50 border border-gray-100 p-4 flex justify-between">
+                                <div>
+                                    <p class="font-bold text-gray-800">Yelsi Mega Arius</p>
+                                    <p class="text-xs text-gray-500">8 transaksi · loyal customer</p>
+                                </div>
+                                <span class="font-black text-primary-700">Rp 18,4 jt</span>
+                            </div>
+                            <div class="rounded-2xl bg-gray-50 border border-gray-100 p-4 flex justify-between">
+                                <div>
+                                    <p class="font-bold text-gray-800">Selisa</p>
+                                    <p class="text-xs text-gray-500">5 transaksi · repeat buyer</p>
+                                </div>
+                                <span class="font-black text-primary-700">Rp 11,2 jt</span>
+                            </div>
+                            <div class="rounded-2xl bg-gray-50 border border-gray-100 p-4 flex justify-between">
+                                <div>
+                                    <p class="font-bold text-gray-800">Kevin Nanda</p>
+                                    <p class="text-xs text-gray-500">2 transaksi · pelanggan baru</p>
+                                </div>
+                                <span class="font-black text-primary-700">Rp 5,4 jt</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================= PAGE 2: KATALOG & STOK PRODUK ================= -->
+            <section id="page-produk" class="space-y-6 hidden">
+                <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+                    <div>
+                        <h2 class="text-2xl font-extrabold text-dark tracking-tight">Katalog & Stok Produk</h2>
+                        <p class="text-sm text-gray-500">Kelola katalog furniture beserta informasi stok secara terintegrasi dalam satu tampilan.</p>
+                    </div>
+                    <button onclick="openProductModal()" class="bg-primary-500 hover:bg-primary-600 text-white font-extrabold py-3 px-5 rounded-xl transition duration-200 shadow-md shadow-primary-500/25 flex items-center gap-2 text-sm">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 5a1 1 0 011 1v3h3a1 1 0 110 2h-3v3a1 1 0 11-2 0v-3H6a1 1 0 110-2h3V6a1 1 0 011-1z" clip-rule="evenodd"/></svg>
+                        Tambah Furniture Baru
+                    </button>
+                </div>
+
+                <!-- Product Table Card -->
+                <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="bg-gray-50 border-b border-gray-100">
+                                    <th class="px-6 py-4 text-xs font-bold text-gray-400 uppercase tracking-wider">Foto</th>
+                                    <th class="px-6 py-4 text-xs font-bold text-gray-400 uppercase tracking-wider">Nama Furniture</th>
+                                    <th class="px-6 py-4 text-xs font-bold text-gray-400 uppercase tracking-wider">Kategori & Bahan</th>
+                                    <th class="px-6 py-4 text-xs font-bold text-gray-400 uppercase tracking-wider">Harga</th>
+                                    <th class="px-6 py-4 text-xs font-bold text-gray-400 uppercase tracking-wider">Garansi</th>
+                                    <th class="px-6 py-4 text-xs font-bold text-gray-400 uppercase tracking-wider">Stok Awal</th>
+                                    <th class="px-6 py-4 text-xs font-bold text-gray-400 uppercase tracking-wider">Terjual</th>
+                                    <th class="px-6 py-4 text-xs font-bold text-gray-400 uppercase tracking-wider">Sisa Stok</th>
+                                    <th class="px-6 py-4 text-xs font-bold text-gray-400 uppercase tracking-wider">Status Stok</th>
+                                    <th class="px-6 py-4 text-xs font-bold text-gray-400 uppercase tracking-wider text-right">Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="product-table-body" class="divide-y divide-gray-100">
+                                <!-- Dynamically Rendered -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================= PAGE 3: DATA PELANGGAN ================= -->
+            <section id="page-pelanggan" class="space-y-6 hidden">
+                <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+                    <div>
+                        <h2 class="text-2xl font-extrabold text-dark tracking-tight">Manajemen Data Pelanggan</h2>
+                        <p class="text-sm text-gray-500">Profil, kontak pelanggan, email, alamat utama, dan total belanja.</p>
+                    </div>
+                    <button onclick="openCustomerModal()" class="bg-primary-500 hover:bg-primary-600 text-white font-extrabold py-3 px-5 rounded-xl transition duration-200 shadow-md shadow-primary-500/25 flex items-center gap-2 text-sm">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 5a1 1 0 011 1v3h3a1 1 0 110 2h-3v3a1 1 0 11-2 0v-3H6a1 1 0 110-2h3V6a1 1 0 011-1z" clip-rule="evenodd"/></svg>
+                        Tambah Pelanggan Baru
+                    </button>
+                </div>
+
+                <!-- Search Input -->
+                <div class="bg-white p-4 rounded-2xl shadow-sm border border-gray-100">
+                    <div class="relative">
+                        <span class="absolute inset-y-0 left-0 flex items-center pl-4 text-gray-400">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" /></svg>
+                        </span>
+                        <input type="text" id="search-customer" oninput="filterCustomerTable()" class="w-full pl-11 pr-4 py-3 bg-[#faf8f5] border border-gray-100 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-primary-500/20 focus:border-primary-500 transition" placeholder="Cari pelanggan berdasarkan nama, telepon, email atau alamat...">
+                    </div>
+                </div>
+
+                <!-- Customer Table -->
+                <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="bg-gray-50 border-b border-gray-100">
+                                    <th class="px-6 py-4 text-xs font-bold text-gray-400 uppercase tracking-wider">Nama & Email</th>
+                                    <th class="px-6 py-4 text-xs font-bold text-gray-400 uppercase tracking-wider">No. Telepon / WhatsApp</th>
+                                    <th class="px-6 py-4 text-xs font-bold text-gray-400 uppercase tracking-wider">Alamat Pengiriman</th>
+                                    <th class="px-6 py-4 text-xs font-bold text-gray-400 uppercase tracking-wider">Tanggal Daftar</th>
+                                    <th class="px-6 py-4 text-xs font-bold text-gray-400 uppercase tracking-wider">Total Belanja</th>
+                                    <th class="px-6 py-4 text-xs font-bold text-gray-400 uppercase tracking-wider text-right">Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="customer-table-body" class="divide-y divide-gray-100">
+                                <!-- Dynamically Rendered -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================= PAGE 4: DATA PENJUALAN ================= -->
+            <section id="page-penjualan" class="space-y-6 hidden">
+                <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+                    <div>
+                        <h2 class="text-2xl font-extrabold text-dark tracking-tight">Data Penjualan & Transaksi</h2>
+                        <p class="text-sm text-gray-500">Pantau seluruh order, cetak nota, pilih metode bayar, dan buat transaksi baru.</p>
+                    </div>
+                    <button onclick="openTransactionModal()" class="bg-primary-500 hover:bg-primary-600 text-white font-extrabold py-3 px-5 rounded-xl transition duration-200 shadow-md shadow-primary-500/25 flex items-center gap-2 text-sm">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 5a1 1 0 011 1v3h3a1 1 0 110 2h-3v3a1 1 0 11-2 0v-3H6a1 1 0 110-2h3V6a1 1 0 011-1z" clip-rule="evenodd"/></svg>
+                        Buat Transaksi Baru
+                    </button>
+                </div>
+
+                <!-- Filters & Date Filter -->
+                <div class="bg-white p-5 rounded-2xl shadow-sm border border-gray-100 flex flex-col md:flex-row md:items-end gap-4">
+                    <div class="flex-1 space-y-1.5">
+                        <label class="text-xs font-bold text-gray-500">Mulai Tanggal</label>
+                        <input type="date" id="filter-start-date" class="w-full bg-[#faf8f5] border border-gray-100 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-primary-500/20">
+                    </div>
+                    <div class="flex-1 space-y-1.5">
+                        <label class="text-xs font-bold text-gray-500">Sampai Tanggal</label>
+                        <input type="date" id="filter-end-date" class="w-full bg-[#faf8f5] border border-gray-100 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-primary-500/20">
+                    </div>
+                    <div class="flex gap-2">
+                        <button onclick="filterTransactions()" class="bg-primary-500 hover:bg-primary-600 text-white font-extrabold py-3 px-6 rounded-xl text-xs transition duration-200 shadow-md shadow-primary-500/10">
+                            Filter Tanggal
+                        </button>
+                        <button onclick="resetTransactionFilters()" class="bg-gray-100 hover:bg-gray-200 text-gray-600 font-bold py-3 px-4 rounded-xl text-xs transition">
+                            Reset
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Transaction Table -->
+                <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="bg-gray-50 border-b border-gray-100">
+                                    <th class="px-6 py-4 text-xs font-bold text-gray-400 uppercase tracking-wider">ID Transaksi</th>
+                                    <th class="px-6 py-4 text-xs font-bold text-gray-400 uppercase tracking-wider">Pelanggan</th>
+                                    <th class="px-6 py-4 text-xs font-bold text-gray-400 uppercase tracking-wider">Tanggal & Jam</th>
+                                    <th class="px-6 py-4 text-xs font-bold text-gray-400 uppercase tracking-wider">Produk Dibeli</th>
+                                    <th class="px-6 py-4 text-xs font-bold text-gray-400 uppercase tracking-wider">Metode Bayar</th>
+                                    <th class="px-6 py-4 text-xs font-bold text-gray-400 uppercase tracking-wider">Total</th>
+                                    <th class="px-6 py-4 text-xs font-bold text-gray-400 uppercase tracking-wider text-right">Invoice</th>
+                                </tr>
+                            </thead>
+                            <tbody id="transaction-table-body" class="divide-y divide-gray-100">
+                                <!-- Dynamically Rendered -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================= PAGE 6: LAPORAN KEUANGAN & HPP PER BULAN / TAHUN ================= -->
+            <section id="page-laporan" class="space-y-6 hidden">
+                <div class="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-4">
+                    <div>
+                        <h2 class="text-2xl font-extrabold text-dark tracking-tight">Laporan Keuangan & HPP Per Bulan / Tahun</h2>
+                        <p class="text-sm text-gray-500">Data kas toko dan HPP digabung menjadi satu ringkasan bulanan agar lebih mudah dipantau.</p>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <button onclick="openReportModal()" class="bg-primary-500 hover:bg-primary-600 text-white font-extrabold py-3 px-5 rounded-xl transition duration-200 shadow-md shadow-primary-500/25 flex items-center gap-2 text-sm">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 5a1 1 0 011 1v3h3a1 1 0 110 2h-3v3a1 1 0 11-2 0v-3H6a1 1 0 110-2h3V6a1 1 0 011-1z" clip-rule="evenodd"/></svg>
+                            Catat Keuangan
+                        </button>
+                        <button onclick="openHppModal()" class="bg-amber-500 hover:bg-amber-600 text-white font-extrabold py-3 px-5 rounded-xl transition duration-200 shadow-md shadow-amber-500/25 flex items-center gap-2 text-sm">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 5a1 1 0 011 1v3h3a1 1 0 110 2h-3v3a1 1 0 11-2 0v-3H6a1 1 0 110-2h3V6a1 1 0 011-1z" clip-rule="evenodd"/></svg>
+                            Catat HPP
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Quick Summary Cards inside Reports -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="bg-white p-5 rounded-2xl shadow-sm border border-gray-100">
+                        <p class="text-xs font-bold text-gray-400 uppercase tracking-wider">Total Kas Masuk</p>
+                        <h3 class="text-xl font-black text-emerald-600 mt-1" id="rep-stat-income">Rp 89.350.000</h3>
+                    </div>
+                    <div class="bg-white p-5 rounded-2xl shadow-sm border border-gray-100">
+                        <p class="text-xs font-bold text-gray-400 uppercase tracking-wider">Total Kas Keluar (Biaya)</p>
+                        <h3 class="text-xl font-black text-red-500 mt-1" id="rep-stat-expense">Rp 12.850.000</h3>
+                    </div>
+                    <div class="bg-white p-5 rounded-2xl shadow-sm border border-gray-100">
+                        <p class="text-xs font-bold text-gray-400 uppercase tracking-wider">Net Profit Terhitung</p>
+                        <h3 class="text-xl font-black text-primary-600 mt-1" id="rep-stat-profit">Rp 76.500.000</h3>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
+                    <div class="px-6 py-4 bg-gray-50 border-b border-gray-100 flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+                        <span class="text-sm font-bold text-gray-700">Ringkasan Bulanan Keuangan & HPP</span>
+                        <div class="flex flex-col sm:flex-row gap-2">
+                            <div class="flex items-center gap-2">
+                                <label class="text-xs font-semibold text-gray-500">Dari</label>
+                                <input type="date" id="report-filter-start" class="bg-white border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary-500/20">
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <label class="text-xs font-semibold text-gray-500">Sampai</label>
+                                <input type="date" id="report-filter-end" class="bg-white border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary-500/20">
+                            </div>
+                            <button onclick="filterReportData()" class="bg-primary-500 hover:bg-primary-600 text-white font-bold px-4 py-2 rounded-lg text-xs transition">Filter</button>
+                            <button onclick="resetReportFilter()" class="bg-gray-100 hover:bg-gray-200 text-gray-600 font-bold px-4 py-2 rounded-lg text-xs transition">Reset</button>
+                        </div>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="bg-white border-b border-gray-100">
+                                    <th class="px-6 py-4 text-xs font-bold text-gray-400 uppercase tracking-wider">Bulan / Tahun</th>
+                                    <th class="px-6 py-4 text-xs font-bold text-gray-400 uppercase tracking-wider">Pendapatan</th>
+                                    <th class="px-6 py-4 text-xs font-bold text-gray-400 uppercase tracking-wider">Pengeluaran</th>
+                                    <th class="px-6 py-4 text-xs font-bold text-gray-400 uppercase tracking-wider">Net Profit</th>
+                                    <th class="px-6 py-4 text-xs font-bold text-gray-400 uppercase tracking-wider">Total HPP</th>
+                                    <th class="px-6 py-4 text-xs font-bold text-gray-400 uppercase tracking-wider">Rata-rata HPP/Unit</th>
+                                </tr>
+                            </thead>
+                            <tbody id="monthly-report-summary-body" class="divide-y divide-gray-100"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Reports Dynamic Table -->
+                <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
+                    <div class="px-6 py-4 bg-gray-50 border-b border-gray-100 flex justify-between items-center">
+                        <span class="text-sm font-bold text-gray-700">Daftar Log Aliran Kas & HPP</span>
+                        <div class="flex gap-2">
+                            <button onclick="exportLaporanSimulated('Semua')" class="text-xs bg-white border border-gray-200 hover:bg-gray-50 font-bold px-3 py-1.5 rounded-lg text-gray-600 transition">
+                                Export PDF
+                            </button>
+                        </div>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="bg-white border-b border-gray-100">
+                                    <th class="px-6 py-4 text-xs font-bold text-gray-400 uppercase tracking-wider">Tanggal</th>
+                                    <th class="px-6 py-4 text-xs font-bold text-gray-400 uppercase tracking-wider">Kategori</th>
+                                    <th class="px-6 py-4 text-xs font-bold text-gray-400 uppercase tracking-wider">Judul / Keterangan</th>
+                                    <th class="px-6 py-4 text-xs font-bold text-gray-400 uppercase tracking-wider">Jenis</th>
+                                    <th class="px-6 py-4 text-xs font-bold text-gray-400 uppercase tracking-wider">Jumlah Kas</th>
+                                    <th class="px-6 py-4 text-xs font-bold text-gray-400 uppercase tracking-wider text-right">Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="report-table-body" class="divide-y divide-gray-100">
+                                <!-- Dynamically Rendered -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================= PAGE 8: PENGATURAN ================= -->
+            <section id="page-pengaturan" class="space-y-6 hidden">
+                <div>
+                    <h2 class="text-2xl font-extrabold text-dark tracking-tight">Pengaturan Toko Furniture</h2>
+                    <p class="text-sm text-gray-500">Konfigurasi alamat toko, nama bisnis, serta preferensi integrasi API Anda.</p>
+                </div>
+
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 max-w-2xl">
+                    <form onsubmit="saveSettings(event)" class="space-y-4">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div class="space-y-1.5">
+                                <label class="text-xs font-bold text-gray-500">Nama Bisnis Utama</label>
+                                <input type="text" id="setting-store-name" value="FurniTech Indonesia" class="w-full bg-[#faf8f5] border border-gray-100 rounded-xl px-4 py-2.5 text-sm focus:ring-2 focus:ring-primary-500/20 focus:outline-none font-medium" required>
+                            </div>
+                            <div class="space-y-1.5">
+                                <label class="text-xs font-bold text-gray-500">Metode Notifikasi</label>
+                                <select id="setting-notif" class="w-full bg-[#faf8f5] border border-gray-100 rounded-xl px-4 py-2.5 text-sm focus:ring-2 focus:ring-primary-500/20 focus:outline-none font-medium">
+                                    <option value="wa">Kirim Nota Otomatis ke WhatsApp</option>
+                                    <option value="email">Kirim Nota Otomatis ke Email</option>
+                                    <option value="none">Tanpa Notifikasi Otomatis</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="space-y-1.5">
+                            <label class="text-xs font-bold text-gray-500">Alamat Toko Jepara / Gudang Pusat</label>
+                            <textarea id="setting-address" rows="3" class="w-full bg-[#faf8f5] border border-gray-100 rounded-xl px-4 py-2.5 text-sm focus:ring-2 focus:ring-primary-500/20 focus:outline-none font-medium" required>Kawasan Industri Furniture Blok A-12, Jepara, Jawa Tengah</textarea>
+                        </div>
+
+                        <button type="submit" class="bg-primary-500 hover:bg-primary-600 text-white font-extrabold py-3 px-6 rounded-xl transition duration-200 text-xs shadow-md shadow-primary-500/10">
+                            Simpan Perubahan Pengaturan
+                        </button>
+                    </form>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- FOOTER -->
+    <footer id="page-footer" class="bg-dark text-gray-400 py-6 px-6 mt-auto border-t border-gray-800 text-center text-xs space-y-2 md:pl-8 md:pr-8 transition-all duration-300">
+        <p>© 2026 FurnituRius Yelsi Mega Arius. website pengelola bisnis.</p>
+        <p class="text-primary-400 font-semibold cursor-pointer hover:underline" onclick="hubungiSales()">Butuh furniture yang mewah dan tahan lama, cukup di FurnituRius!</p>
+    </footer>
+
+    <!-- =========================================================================
+         MODALS POPUP ZONE
+    ========================================================================== -->
+
+    <!-- MODAL: ADD / EDIT PRODUCT (Exhaustive Fields) -->
+    <div id="modal-product" class="hidden fixed inset-0 bg-dark/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+        <div class="bg-white w-full max-w-lg rounded-3xl shadow-2xl p-6 overflow-hidden animate-in fade-in zoom-in-95 duration-200">
+            <div class="flex items-center justify-between border-b border-gray-100 pb-4 mb-4">
+                <h3 class="text-lg font-bold text-dark" id="modal-product-title">Tambah Produk Furniture</h3>
+                <button onclick="closeProductModal()" class="text-gray-400 hover:text-gray-600">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg>
+                </button>
+            </div>
+            
+            <form id="product-form" onsubmit="saveProduct(event)" class="space-y-4">
+                <input type="hidden" id="product-id">
+                
+                <div class="space-y-1.5">
+                    <label class="text-xs font-bold text-gray-500">Nama Furniture</label>
+                    <input type="text" id="product-name" class="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-primary-500/25" placeholder="Contoh: Sofa Kulit Chesterfield Premium" required>
+                </div>
+
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="space-y-1.5">
+                        <label class="text-xs font-bold text-gray-500">Kategori</label>
+                        <select id="product-category" class="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none" required>
+                            <option value="Sofa & Kursi">Sofa & Kursi</option>
+                            <option value="Meja">Meja</option>
+                            <option value="Tempat Tidur">Tempat Tidur</option>
+                            <option value="Lemari">Lemari</option>
+                        </select>
+                    </div>
+                    <div class="space-y-1.5">
+                        <label class="text-xs font-bold text-gray-500">Bahan / Material</label>
+                        <input type="text" id="product-material" class="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none" placeholder="Contoh: Kayu Jati Tua / Kulit Asli" required>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="space-y-1.5">
+                        <label class="text-xs font-bold text-gray-500">Harga Furniture (Rp)</label>
+                        <input type="number" id="product-price" class="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none" placeholder="3500000" required>
+                    </div>
+                    <div class="space-y-1.5">
+                        <label class="text-xs font-bold text-gray-500">Durasi Garansi</label>
+                        <input type="text" id="product-warranty" class="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none" placeholder="Contoh: 2 Tahun Garansi Busa" required>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="space-y-1.5">
+                        <label class="text-xs font-bold text-gray-500">Stok Awal Masuk</label>
+                        <input type="number" id="product-stock" class="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none" placeholder="10" required>
+                    </div>
+                    <div class="space-y-1.5">
+                        <label class="text-xs font-bold text-gray-500">Sudah Terjual (Simulasi)</label>
+                        <input type="number" id="product-sold" value="0" class="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none" placeholder="0">
+                    </div>
+                </div>
+                
+                <div class="space-y-1.5">
+                    <label class="text-xs font-bold text-gray-500">Foto Produk (Unggah File)</label>
+                    <input type="file" id="product-image-file" accept="image/*" class="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none" onchange="previewProductImage(event)">
+                    <input type="hidden" id="product-image">
+                    <div id="product-image-preview-container" class="mt-2 hidden">
+                        <img id="product-image-preview" src="" class="w-20 h-20 object-cover rounded-xl border border-gray-200">
+                    </div>
+                </div>
+
+                <div class="flex gap-3 justify-end pt-4">
+                    <button type="button" onclick="closeProductModal()" class="px-5 py-2.5 bg-gray-100 hover:bg-gray-200 text-gray-600 rounded-xl font-bold text-xs transition">
+                        Batal
+                    </button>
+                    <button type="submit" class="px-5 py-2.5 bg-primary-500 hover:bg-primary-600 text-white rounded-xl font-bold text-xs transition shadow-md shadow-primary-500/20">
+                        Simpan Furniture
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL: ADD / EDIT CUSTOMER -->
+    <div id="modal-customer" class="hidden fixed inset-0 bg-dark/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+        <div class="bg-white w-full max-w-lg rounded-3xl shadow-2xl p-6 overflow-hidden">
+            <div class="flex items-center justify-between border-b border-gray-100 pb-4 mb-4">
+                <div>
+                    <h3 class="text-lg font-bold text-dark" id="modal-customer-title">Tambah Pelanggan Baru</h3>
+                    <p id="customer-note" class="text-xs text-gray-500 mt-1">Isi data di bawah ini terlebih dahulu, lalu simpan agar calon pelanggan masuk ke daftar pelanggan.</p>
+                </div>
+                <button onclick="closeCustomerModal()" class="text-gray-400 hover:text-gray-600">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg>
+                </button>
+            </div>
+            
+            <form id="customer-form" onsubmit="saveCustomer(event)" class="space-y-4">
+                <input type="hidden" id="customer-id">
+                <input type="hidden" id="customer-interest">
+                
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div class="space-y-1.5">
+                        <label class="text-xs font-bold text-gray-500">Nama Lengkap Pelanggan</label>
+                        <input type="text" id="customer-name" class="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none" placeholder="Contoh: Nicholas Saputra" required>
+                    </div>
+                    <div class="space-y-1.5">
+                        <label class="text-xs font-bold text-gray-500">Email Utama</label>
+                        <input type="email" id="customer-email" class="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none" placeholder="nicholas@example.com" required>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div class="space-y-1.5">
+                        <label class="text-xs font-bold text-gray-500">No. HP / WhatsApp</label>
+                        <input type="text" id="customer-phone" class="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none" placeholder="Contoh: 081234567890" required>
+                    </div>
+                    <div class="space-y-1.5">
+                        <label class="text-xs font-bold text-gray-500">Tanggal Pendaftaran</label>
+                        <input type="date" id="customer-date" class="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none" required>
+                    </div>
+                </div>
+
+                <div class="space-y-1.5">
+                    <label class="text-xs font-bold text-gray-500">Alamat Lengkap Pengiriman</label>
+                    <textarea id="customer-address" rows="3" class="w-full bg-[#faf8f5] border border-gray-100 rounded-xl px-4 py-2.5 text-sm focus:outline-none" placeholder="Ketik alamat lengkap pengiriman furniture..." required></textarea>
+                </div>
+
+                <div class="flex gap-3 justify-end pt-4">
+                    <button type="button" onclick="closeCustomerModal()" class="px-5 py-2.5 bg-gray-100 hover:bg-gray-200 text-gray-600 rounded-xl font-bold text-xs transition">
+                        Batal
+                    </button>
+                    <button type="submit" class="px-5 py-2.5 bg-primary-500 hover:bg-primary-600 text-white rounded-xl font-bold text-xs transition shadow-md">
+                        Simpan Pelanggan
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL: CREATE TRANSACTION -->
+    <div id="modal-transaction" class="hidden fixed inset-0 bg-dark/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+        <div class="bg-white w-full max-w-lg rounded-3xl shadow-2xl p-6 overflow-hidden">
+            <div class="flex items-center justify-between border-b border-gray-100 pb-4 mb-4">
+                <h3 class="text-lg font-bold text-dark">Buat Transaksi Penjualan Baru</h3>
+                <button onclick="closeTransactionModal()" class="text-gray-400 hover:text-gray-600">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg>
+                </button>
+            </div>
+            
+            <form id="transaction-form" onsubmit="saveTransaction(event)" class="space-y-4">
+                <div class="space-y-1.5">
+                    <label class="text-xs font-bold text-gray-500">Pilih Pelanggan Terdaftar</label>
+                    <select id="trans-customer-id" class="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none" required>
+                        <!-- Loaded via JS -->
+                    </select>
+                </div>
+
+                <div class="space-y-1.5">
+                    <label class="text-xs font-bold text-gray-500">Pilih Furniture</label>
+                    <select id="trans-product-id" onchange="updatePriceCalculation()" class="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none" required>
+                        <!-- Loaded via JS -->
+                    </select>
+                </div>
+
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="space-y-1.5">
+                        <label class="text-xs font-bold text-gray-500">Jumlah Beli (Qty)</label>
+                        <input type="number" id="trans-qty" value="1" min="1" oninput="updatePriceCalculation()" class="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none" required>
+                    </div>
+                    <div class="space-y-1.5">
+                        <label class="text-xs font-bold text-gray-500">Metode Pembayaran</label>
+                        <select id="trans-payment" class="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none" required>
+                            <option value="Transfer Bank BCA">Transfer Bank BCA</option>
+                            <option value="Mandiri Virtual Account">Mandiri Virtual Account</option>
+                            <option value="Tunai / COD">Tunai / COD</option>
+                            <option value="Kartu Kredit">Kartu Kredit</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="space-y-1.5">
+                    <label class="text-xs font-bold text-gray-500">Tanggal Pesanan dibuat</label>
+                    <input type="date" id="trans-date" class="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none" required>
+                </div>
+
+                <!-- Live Price Calculation -->
+                <div class="bg-primary-50 border border-primary-100 p-4 rounded-2xl flex justify-between items-center">
+                    <div>
+                        <span class="text-[10px] text-gray-400 block font-bold uppercase tracking-wider">Perhitungan Total</span>
+                        <span class="text-xs font-bold text-gray-500" id="trans-calc-detail">Rp 0 x 0 qty</span>
+                    </div>
+                    <span class="text-lg font-black text-primary-700" id="trans-calc-total">Rp 0</span>
+                </div>
+
+                <div class="flex gap-3 justify-end pt-4">
+                    <button type="button" onclick="closeTransactionModal()" class="px-5 py-2.5 bg-gray-100 hover:bg-gray-200 text-gray-600 rounded-xl font-bold text-xs transition">
+                        Batal
+                    </button>
+                    <button type="submit" class="px-5 py-2.5 bg-primary-500 hover:bg-primary-600 text-white rounded-xl font-bold text-xs transition shadow-md shadow-primary-500/25">
+                        Selesaikan & Potong Stok
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL: ADD / EDIT FINANCIAL REPORT (CRUD) -->
+    <div id="modal-report" class="hidden fixed inset-0 bg-dark/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+        <div class="bg-white w-full max-w-lg rounded-3xl shadow-2xl p-6 overflow-hidden animate-in fade-in zoom-in-95 duration-200">
+            <div class="flex items-center justify-between border-b border-gray-100 pb-4 mb-4">
+                <h3 class="text-lg font-bold text-dark" id="modal-report-title">Catat Laporan Keuangan</h3>
+                <button onclick="closeReportModal()" class="text-gray-400 hover:text-gray-600">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg>
+                </button>
+            </div>
+            
+            <form id="report-form" onsubmit="saveReport(event)" class="space-y-4">
+                <input type="hidden" id="report-id">
+                
+                <div class="space-y-1.5">
+                    <label class="text-xs font-bold text-gray-500">Judul / Keterangan Kas</label>
+                    <input type="text" id="report-description" class="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none" placeholder="Contoh: Belanja Bahan Baku Kayu Jati" required>
+                </div>
+
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="space-y-1.5">
+                        <label class="text-xs font-bold text-gray-500">Jenis Laporan</label>
+                        <select id="report-type" class="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none" required>
+                            <option value="Pendapatan">Pendapatan (Kas Masuk)</option>
+                            <option value="Pengeluaran">Pengeluaran (Kas Keluar)</option>
+                        </select>
+                    </div>
+                    <div class="space-y-1.5">
+                        <label class="text-xs font-bold text-gray-500">Kategori</label>
+                        <select id="report-category" class="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none" required>
+                            <option value="Hasil Penjualan">Hasil Penjualan</option>
+                            <option value="Bahan Baku">Bahan Baku</option>
+                            <option value="Gaji Karyawan">Gaji Karyawan</option>
+                            <option value="Pemasaran & Iklan">Pemasaran & Iklan</option>
+                            <option value="Listrik & Air">Listrik & Air</option>
+                            <option value="Lain-lain">Lain-lain</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="space-y-1.5">
+                        <label class="text-xs font-bold text-gray-500">Jumlah Dana (Rp)</label>
+                        <input type="number" id="report-amount" class="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none" placeholder="1000000" required>
+                    </div>
+                    <div class="space-y-1.5">
+                        <label class="text-xs font-bold text-gray-500">Tanggal Pencatatan</label>
+                        <input type="date" id="report-date" class="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none" required>
+                    </div>
+                </div>
+
+                <div class="flex gap-3 justify-end pt-4">
+                    <button type="button" onclick="closeReportModal()" class="px-5 py-2.5 bg-gray-100 hover:bg-gray-200 text-gray-600 rounded-xl font-bold text-xs transition">
+                        Batal
+                    </button>
+                    <button type="submit" class="px-5 py-2.5 bg-primary-500 hover:bg-primary-600 text-white rounded-xl font-bold text-xs transition shadow-md shadow-primary-500/25">
+                        Simpan Laporan
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL: ADD / EDIT HPP REPORT -->
+    <div id="modal-hpp" class="hidden fixed inset-0 bg-dark/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+        <div class="bg-white w-full max-w-lg rounded-3xl shadow-2xl p-6 overflow-hidden animate-in fade-in zoom-in-95 duration-200">
+            <div class="flex items-center justify-between border-b border-gray-100 pb-4 mb-4">
+                <h3 class="text-lg font-bold text-dark" id="modal-hpp-title">Tambah Laporan HPP</h3>
+                <button onclick="closeHppModal()" class="text-gray-400 hover:text-gray-600">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg>
+                </button>
+            </div>
+
+            <form id="hpp-form" onsubmit="saveHpp(event)" class="space-y-4">
+                <input type="hidden" id="hpp-id">
+                <div class="space-y-1.5">
+                    <label class="text-xs font-bold text-gray-500">Tanggal Pencatatan</label>
+                    <input type="date" id="hpp-date" class="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none" required>
+                </div>
+                <div class="space-y-1.5">
+                    <label class="text-xs font-bold text-gray-500">Nama Produk</label>
+                    <input type="text" id="hpp-product" class="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none" placeholder="Contoh: Lemari Pakaian 3 Pintu" required>
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="space-y-1.5">
+                        <label class="text-xs font-bold text-gray-500">Bahan Baku (Rp)</label>
+                        <input type="number" id="hpp-material-cost" class="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none" placeholder="1500000" min="0" required>
+                    </div>
+                    <div class="space-y-1.5">
+                        <label class="text-xs font-bold text-gray-500">Tenaga Kerja (Rp)</label>
+                        <input type="number" id="hpp-labor-cost" class="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none" placeholder="450000" min="0" required>
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="space-y-1.5">
+                        <label class="text-xs font-bold text-gray-500">Operasional (Rp)</label>
+                        <input type="number" id="hpp-operational-cost" class="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none" placeholder="250000" min="0" required>
+                    </div>
+                    <div class="space-y-1.5">
+                        <label class="text-xs font-bold text-gray-500">Produksi Baru (Unit)</label>
+                        <input type="number" id="hpp-quantity" class="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none" placeholder="10" min="1" required>
+                    </div>
+                </div>
+                <div class="rounded-2xl bg-amber-50 border border-amber-100 p-3 text-xs text-amber-800">
+                    Total biaya dihitung dari bahan baku + tenaga kerja + operasional. HPP/unit = total biaya ÷ jumlah produksi baru.
+                </div>
+                <div class="flex gap-3 justify-end pt-4">
+                    <button type="button" onclick="closeHppModal()" class="px-5 py-2.5 bg-gray-100 hover:bg-gray-200 text-gray-600 rounded-xl font-bold text-xs transition">Batal</button>
+                    <button type="submit" class="px-5 py-2.5 bg-primary-500 hover:bg-primary-600 text-white rounded-xl font-bold text-xs transition shadow-md shadow-primary-500/25">Simpan HPP</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL: VIEW REPORT DETAIL -->
+    <div id="modal-view-report" class="hidden fixed inset-0 bg-dark/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+        <div class="bg-white w-full max-w-md rounded-3xl shadow-2xl p-6 overflow-hidden">
+            <div class="flex items-center justify-between border-b border-gray-100 pb-3 mb-4">
+                <span class="text-xs font-bold text-primary-500 uppercase tracking-widest">Detail Laporan Keuangan</span>
+                <button onclick="closeViewReportModal()" class="text-gray-400 hover:text-gray-600">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg>
+                </button>
+            </div>
+
+            <div class="space-y-4 text-sm">
+                <div class="bg-[#faf8f5] p-4 rounded-2xl border border-gray-100 space-y-3">
+                    <div>
+                        <span class="text-xs text-gray-400 block font-bold">Judul Transaksi / Keterangan</span>
+                        <p class="font-extrabold text-gray-800 text-base" id="view-rep-desc">-</p>
+                    </div>
+                    <div class="grid grid-cols-2 gap-2 text-xs">
+                        <div>
+                            <span class="text-gray-400 block font-bold">Jenis Kas</span>
+                            <span class="inline-block px-2.5 py-1 rounded-full text-[10px] font-bold mt-1" id="view-rep-type">-</span>
+                        </div>
+                        <div>
+                            <span class="text-gray-400 block font-bold">Kategori</span>
+                            <p class="font-bold text-gray-700 mt-1" id="view-rep-cat">-</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <span class="text-xs text-gray-400 block font-bold">Jumlah Dana</span>
+                        <p class="font-black text-lg text-primary-600" id="view-rep-amount">-</p>
+                    </div>
+                    <div>
+                        <span class="text-xs text-gray-400 block font-bold">Tanggal Catat</span>
+                        <p class="font-bold text-gray-700 text-sm mt-1" id="view-rep-date">-</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex justify-end pt-6 mt-4 border-t border-gray-100">
+                <button onclick="closeViewReportModal()" class="px-5 py-2.5 bg-gray-100 text-gray-600 rounded-xl font-bold text-xs hover:bg-gray-200 transition">
+                    Tutup
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: PREVIEW INVOICE / NOTA DIGITAL -->
+    <div id="modal-invoice" class="hidden fixed inset-0 bg-dark/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+        <div class="bg-white w-full max-w-md rounded-2xl shadow-2xl p-6 overflow-hidden">
+            <div class="flex items-center justify-between border-b border-gray-100 pb-3 mb-4">
+                <span class="text-sm font-bold text-primary-500">Invoice Belanja Digital</span>
+                <button onclick="closeInvoiceModal()" class="text-gray-400 hover:text-gray-600">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg>
+                </button>
+            </div>
+
+            <div id="invoice-print-area" class="space-y-4 p-4 border border-dashed border-gray-200 rounded-xl bg-[#faf8f5] text-xs">
+                <!-- Shop Identity -->
+                <div class="text-center pb-3 border-b border-gray-200">
+                    <h4 class="font-extrabold text-base text-gray-800" id="inv-store-name">FurniTech Indonesia</h4>
+                    <p class="text-gray-400 text-[10px]" id="inv-store-address">Kawasan Industri Furniture Jepara</p>
+                </div>
+
+                <!-- Transaction Meta -->
+                <div class="grid grid-cols-2 gap-2 text-[10px] text-gray-500">
+                    <div>No. Invoice: <span class="font-bold text-gray-700" id="inv-id">INV-123456</span></div>
+                    <div class="text-right">Tanggal: <span class="font-bold text-gray-700" id="inv-date">11/06/2026</span></div>
+                    <div>Pelanggan: <span class="font-bold text-gray-700" id="inv-cust-name">Andi Wijaya</span></div>
+                    <div class="text-right">Telepon: <span class="font-bold text-gray-700" id="inv-cust-phone">081234...</span></div>
+                </div>
+
+                <!-- Items Purchased -->
+                <table class="w-full text-left mt-3">
+                    <thead>
+                        <tr class="border-b border-gray-200 font-bold text-gray-600">
+                            <th class="py-1">Furniture</th>
+                            <th class="py-1 text-center">Qty</th>
+                            <th class="py-1 text-right">Harga</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="py-2" id="inv-prod-name">Sofa Chester</td>
+                            <td class="py-2 text-center" id="inv-prod-qty">2</td>
+                            <td class="py-2 text-right" id="inv-prod-total">Rp 7.000.000</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="border-t border-gray-200 pt-3 flex justify-between font-bold text-sm text-gray-800">
+                    <span>Total Tagihan:</span>
+                    <span class="text-primary-600" id="inv-grand-total">Rp 7.000.000</span>
+                </div>
+
+                <div class="text-center text-[9px] text-gray-400 pt-3 border-t border-gray-100">
+                    Terima kasih telah berbelanja furniture premium kami.<br>Website dikembangkan oleh <strong>FurniSuite</strong>.
+                </div>
+            </div>
+
+            <!-- Invoice Buttons -->
+            <div class="flex gap-3 justify-end pt-4">
+                <button onclick="window.print()" class="px-4 py-2 bg-primary-500 text-white rounded-lg font-bold text-xs hover:bg-primary-600 transition shadow-sm">
+                    Cetak Nota / Print
+                </button>
+                <button onclick="closeInvoiceModal()" class="px-4 py-2 bg-gray-100 text-gray-600 rounded-lg font-bold text-xs hover:bg-gray-200 transition">
+                    Tutup
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: INFORMATION DEVELOPER JASA WEBSITE -->
+    <div id="modal-sales" class="hidden fixed inset-0 bg-dark/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+        <div class="bg-white w-full max-w-lg rounded-3xl shadow-2xl overflow-hidden animate-in fade-in slide-in-from-bottom-8 duration-300">
+            <div class="bg-gradient-to-br from-primary-600 to-primary-700 p-8 text-white text-center space-y-2">
+                <h3 class="text-2xl font-bold">Layanan Jasa Pembuatan Website</h3>
+                <p class="text-sm text-primary-100">Solusi digital custom premium untuk landing page, e-commerce, & ERP.</p>
+            </div>
+            
+            <div class="p-6 space-y-4">
+                <h4 class="font-bold text-gray-800 text-base">Kenapa Memilih Layanan Jasa Website Kami?</h4>
+                <ul class="space-y-2 text-xs text-gray-600">
+                    <li class="flex items-center gap-2">
+                        <span class="text-emerald-500 font-bold">✔</span> Desain modern premium (Tailwind CSS, UI/UX profesional)
+                    </li>
+                    <li class="flex items-center gap-2">
+                        <span class="text-emerald-500 font-bold">✔</span> Kecepatan loading super cepat & SEO Friendly
+                    </li>
+                    <li class="flex items-center gap-2">
+                        <span class="text-emerald-500 font-bold">✔</span> Integrasi stok, ERP, payment gateway, & notifikasi otomatis WhatsApp
+                    </li>
+                    <li class="flex items-center gap-2">
+                        <span class="text-emerald-500 font-bold">✔</span> Dukungan backup otomatis & SSL premium gratis
+                    </li>
+                </ul>
+
+                <div class="p-4 bg-amber-50 border border-amber-100 rounded-2xl text-xs text-amber-800">
+                    <p class="font-bold">✨ Penawaran Spesial Bulan Ini:</p>
+                    <p>Dapatkan diskon paket integrasi sistem admin furniture online, free domain, serta gratis maintenance server selama 6 bulan.</p>
+                </div>
+
+                <div class="flex gap-3 justify-end pt-2">
+                    <button onclick="closeSalesModal()" class="px-5 py-2.5 bg-gray-100 hover:bg-gray-200 text-gray-600 rounded-xl font-bold text-xs transition">
+                        Nanti Saja
+                    </button>
+                    <a href="https://wa.me/628123456789" target="_blank" onclick="closeSalesModal()" class="px-5 py-2.5 bg-emerald-500 hover:bg-emerald-600 text-white rounded-xl font-bold text-xs transition shadow-md shadow-emerald-500/20 text-center flex items-center justify-center gap-1">
+                        Hubungi WhatsApp Sales Kami
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- =========================================================================
+         BUSINESS LOGIC & INTERACTIVE SCRIPTING
+    ========================================================================== -->
+    <script>
+        // --- 1. INITIAL SYSTEM STATES ---
+        // --- 1. INITIAL SYSTEM STATES ---
+        const defaultProducts = [
+            { id: "1", name: "Sofa Minimalis Chester", category: "Sofa & Kursi", price: 4200000, initialStock: 10, sold: 2, image: "https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&q=80&w=200", material: "Kulit Asli", warranty: "2 Tahun Garansi Busa" },
+            { id: "2", name: "Tempat Tidur Queen Size", category: "Tempat Tidur", price: 8500000, initialStock: 4, sold: 0, image: "https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&q=80&w=200", material: "Kayu Mahoni & Busa Royal", warranty: "5 Tahun Garansi Pegas" },
+            { id: "3", name: "Lemari Pakaian Sliding Door", category: "Lemari", price: 3200000, initialStock: 12, sold: 3, image: "https://images.unsplash.com/photo-1595428774223-ef52624120d2?auto=format&fit=crop&q=80&w=200", material: "MDF Premium", warranty: "Tidak Ada" }
+        ];
+        let products = JSON.parse(localStorage.getItem('products')) || defaultProducts;
+
+        const homeHighlights = [
+            { name: 'Sofa Chester Premium', category: 'Sofa & Kursi', price: 4200000, image: 'https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&q=80&w=900', badge: 'Best Seller', description: 'Koleksi sofa premium dengan desain mewah, empuk, dan cocok untuk ruang tamu modern.' },
+            { name: 'Tempat Tidur Queen Size', category: 'Tempat Tidur', price: 8500000, image: 'https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&q=80&w=900', badge: 'Comfort Edition', description: 'Kasur tegas, rangka kokoh, dan tampilan premium untuk istirahat maksimal.' },
+            { name: 'Set Kursi Makan Modern', category: 'Kursi', price: 2400000, image: 'https://images.unsplash.com/photo-1519947486511-46149fa0a254?auto=format&fit=crop&q=80&w=900', badge: 'Terlaris', description: 'Kursi nyaman untuk ruang makan keluarga dan area cafe rumah Anda.' },
+        ];
+
+        const defaultCustomers = [
+            { id: "101", name: "Yelsi Mega Arius", email: "mee@gmail.com", phone: "081298765432", address: "Jl. Kelapa, Sumatera Selatan", spend: 8400000, date: "2026-01-15" },
+            { id: "102", name: "Selisa", email: "seli@gmail.com", phone: "085612345678", address: "Gading Indah, Semarang", spend: 6800000, date: "2026-02-19" },
+            { id: "103", name: "Kevin Nanda", email: "kevin@gmail.com", phone: "087799887766", address: "Jl. Jenderal Sudirman, Jakarta Pusat", spend: 0, date: "2026-05-10" }
+        ];
+        let customers = JSON.parse(localStorage.getItem('customers')) || defaultCustomers;
+
+        const defaultTransactions = [
+            { id: "TX-2026061101", customerId: "101", customerName: "Yelsi Mega Arius", productId: "1", productName: "Sofa Minimalis Chester", qty: 2, price: 4200000, total: 8400000, date: "2026-06-11", payment: "Transfer Bank BCA" },
+            { id: "TX-2026061001", customerId: "102", customerName: "Selisa", productId: "2", productName: "Tempat Tidur Queen Size", qty: 1, price: 8500000, total: 8500000, date: "2026-06-10", payment: "Kartu Kredit" }
+        ];
+        let transactions = JSON.parse(localStorage.getItem('transactions')) || defaultTransactions;
+
+        const defaultReports = [
+            { id: "REP-01", date: "2026-06-11", category: "Hasil Penjualan", description: "Kas Masuk Transaksi TX-2026061101 (Yelsi Mega Arius)", type: "Pendapatan", amount: 8400000 },
+            { id: "REP-02", date: "2026-06-10", category: "Hasil Penjualan", description: "Kas Masuk Transaksi TX-2026061001 (Selisa)", type: "Pendapatan", amount: 6800000 },
+            { id: "REP-03", date: "2026-06-08", category: "Bahan Baku", description: "Pembelian papan kayu jati & busa sofa premium", type: "Pengeluaran", amount: 7500000 },
+            { id: "REP-04", date: "2026-06-05", category: "Tenaga Kerja", description: "Biaya gaji karyawan", type: "Pengeluaran", amount: 2350000 }
+        ];
+        let reports = JSON.parse(localStorage.getItem('reports')) || defaultReports;
+
+        const defaultHppReports = [
+            { id: 'HPP-001', date: '2026-06-10', product: 'Lemari Pakaian 3 Pintu', materialCost: 12500000, laborCost: 4200000, operationalCost: 1500000, quantity: 10 },
+            { id: 'HPP-002', date: '2026-06-09', product: 'Meja Makan Kayu Jati', materialCost: 6800000, laborCost: 1800000, operationalCost: 900000, quantity: 8 },
+            { id: 'HPP-003', date: '2026-06-08', product: 'Sofa Minimalis Chester', materialCost: 9500000, laborCost: 2600000, operationalCost: 1200000, quantity: 5 }
+        ];
+        let hppReports = JSON.parse(localStorage.getItem('hppReports')) || defaultHppReports;
+
+        let sidebarOpen = true;
+        let chartInstance = null;
+
+        // --- Helper to save all data arrays to localStorage ---
+        function saveAllToLocalStorage() {
+            localStorage.setItem('products', JSON.stringify(products));
+            localStorage.setItem('customers', JSON.stringify(customers));
+            localStorage.setItem('transactions', JSON.stringify(transactions));
+            localStorage.setItem('reports', JSON.stringify(reports));
+            localStorage.setItem('hppReports', JSON.stringify(hppReports));
+        }
+
+        // --- 2. BOOTSTRAP INITIALIZATION ---
+        window.onload = function() {
+            // Set default date inputs
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('trans-date').value = today;
+            document.getElementById('customer-date').value = today;
+            document.getElementById('report-date').value = today;
+            document.getElementById('hpp-date').value = today;
+
+            // Load settings
+            const savedStoreName = localStorage.getItem('storeName') || "FurniTech Indonesia";
+            const savedStoreAddress = localStorage.getItem('storeAddress') || "Kawasan Industri Furniture Blok A-12, Jepara, Jawa Tengah";
+            const savedStoreNotif = localStorage.getItem('storeNotif') || "wa";
+            document.getElementById('setting-store-name').value = savedStoreName;
+            document.getElementById('setting-address').value = savedStoreAddress;
+            document.getElementById('setting-notif').value = savedStoreNotif;
+            document.getElementById('inv-store-name').innerText = savedStoreName;
+            document.getElementById('inv-store-address').innerText = savedStoreAddress;
+
+            // Render all components
+            renderDashboardStats();
+            renderProductsTable();
+            renderCustomersTable();
+            renderTransactionsTable();
+            renderReportsTable();
+            renderMonthlyReportSummary();
+            renderHppTable();
+            initChart();
+        };
+
+        // --- 3. TOAST SENDER ---
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            const toastMsg = document.getElementById('toast-message');
+            toastMsg.innerText = message;
+            toast.classList.remove('hidden');
+            setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 3000);
+        }
+
+        // --- 4. NAVIGATION TAB CONTROL ---
+        function switchTab(tabId) {
+            // Hide all tabs
+            document.querySelectorAll('main > section').forEach(section => {
+                section.classList.add('hidden');
+            });
+            // Show target
+            document.getElementById(`page-${tabId}`).classList.remove('hidden');
+
+            // Reset menu styling to unselected states
+            document.querySelectorAll('.sidebar-btn').forEach(btn => {
+                btn.className = "sidebar-btn w-full flex items-center gap-3 px-3 py-3 rounded-xl text-sm font-medium transition duration-200 text-gray-600 hover:bg-primary-50 hover:text-primary-600";
+            });
+
+            // Set styling for active
+            const activeBtn = document.getElementById(`btn-${tabId}`);
+            if (activeBtn) {
+                activeBtn.className = "sidebar-btn w-full flex items-center gap-3 px-3 py-3 rounded-xl text-sm font-medium transition duration-200 bg-primary-500 text-white shadow-md shadow-primary-500/20";
+            }
+        }
+
+        // --- 5. SIDEBAR COLLAPSE TOGGLE (OPEN / CLOSE LEFT) ---
+        function toggleSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            const main = document.querySelector('main');
+            const footer = document.getElementById('page-footer');
+            const metaTitle = document.getElementById('sidebar-meta-title');
+            const textElements = document.querySelectorAll('.sidebar-text');
+
+            if (sidebarOpen) {
+                sidebar.classList.add('-translate-x-full');
+                sidebar.classList.remove('translate-x-0');
+                metaTitle?.classList.add('hidden');
+                textElements.forEach(el => el.classList.add('hidden'));
+                main?.classList.remove('md:ml-64');
+                main?.classList.add('md:ml-0');
+                footer?.classList.remove('md:pl-8');
+                footer?.classList.add('md:pl-6');
+                footer?.classList.add('md:w-full');
+                footer?.classList.remove('md:max-w-7xl');
+                sidebarOpen = false;
+            } else {
+                sidebar.classList.remove('-translate-x-full');
+                sidebar.classList.add('translate-x-0');
+                metaTitle?.classList.remove('hidden');
+                textElements.forEach(el => el.classList.remove('hidden'));
+                main?.classList.remove('md:ml-0');
+                main?.classList.add('md:ml-64');
+                footer?.classList.remove('md:pl-6');
+                footer?.classList.add('md:pl-8');
+                footer?.classList.remove('md:w-full');
+                footer?.classList.add('md:max-w-7xl');
+                sidebarOpen = true;
+            }
+        }
+
+        // --- 6. STATS & CHART SYNC ---
+        function renderMonthlyReportSummary(filteredReports = reports, filteredHpp = hppReports) {
+            const body = document.getElementById('monthly-report-summary-body');
+            if (!body) return;
+
+            const grouped = new Map();
+
+            filteredReports.forEach(item => {
+                const date = item.date ? new Date(`${item.date}T00:00:00`) : new Date();
+                const key = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}`;
+                if (!grouped.has(key)) {
+                    grouped.set(key, {
+                        key,
+                        income: 0,
+                        expense: 0,
+                        hppTotal: 0,
+                        hppAverage: 0,
+                        hppCount: 0
+                    });
+                }
+                const entry = grouped.get(key);
+                if (item.type === 'Pendapatan') {
+                    entry.income += Number(item.amount || 0);
+                } else {
+                    entry.expense += Number(item.amount || 0);
+                }
+            });
+
+            filteredHpp.forEach(item => {
+                const date = item.date ? new Date(`${item.date}T00:00:00`) : new Date();
+                const key = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}`;
+                if (!grouped.has(key)) {
+                    grouped.set(key, {
+                        key,
+                        income: 0,
+                        expense: 0,
+                        hppTotal: 0,
+                        hppAverage: 0,
+                        hppCount: 0
+                    });
+                }
+                const entry = grouped.get(key);
+                const material = Number(item.materialCost || 0);
+                const labor = Number(item.laborCost || 0);
+                const operational = Number(item.operationalCost || 0);
+                const quantity = Number(item.quantity || 0);
+                const totalCost = material + labor + operational;
+                const perUnit = quantity > 0 ? totalCost / quantity : 0;
+                entry.hppTotal += totalCost;
+                entry.hppAverage += perUnit;
+                entry.hppCount += 1;
+            });
+
+            const rows = Array.from(grouped.values()).sort((a, b) => b.key.localeCompare(a.key));
+
+            body.innerHTML = rows.map(item => {
+                const label = new Date(`${item.key}-01T00:00:00`).toLocaleString('id-ID', { month: 'long', year: 'numeric' });
+                const net = item.income - item.expense;
+                const avgHpp = item.hppCount > 0 ? item.hppAverage / item.hppCount : 0;
+
+                return `
+                    <tr class="hover:bg-gray-50 transition duration-150">
+                        <td class="px-6 py-4 text-sm font-bold text-gray-800">${label}</td>
+                        <td class="px-6 py-4 text-sm font-semibold text-emerald-600">Rp ${formatRupiah(item.income)}</td>
+                        <td class="px-6 py-4 text-sm font-semibold text-red-500">Rp ${formatRupiah(item.expense)}</td>
+                        <td class="px-6 py-4 text-sm font-black text-primary-700">Rp ${formatRupiah(net)}</td>
+                        <td class="px-6 py-4 text-sm font-semibold text-amber-600">Rp ${formatRupiah(item.hppTotal)}</td>
+                        <td class="px-6 py-4 text-sm font-semibold text-gray-700">Rp ${formatRupiah(avgHpp)}</td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        function renderHppTable() {
+            const body = document.getElementById('hpp-table-body');
+            if (!body) return;
+
+            body.innerHTML = '';
+            let totalBiaya = 0;
+            let totalHppPerUnit = 0;
+            let totalMaterial = 0;
+            let totalLabor = 0;
+            let totalOperational = 0;
+            let totalProduction = 0;
+
+            hppReports.forEach(item => {
+                const materialCost = Number(item.materialCost || 0);
+                const laborCost = Number(item.laborCost || 0);
+                const operationalCost = Number(item.operationalCost || 0);
+                const quantity = Number(item.quantity || 0);
+                const totalCost = materialCost + laborCost + operationalCost;
+                const hppPerUnit = quantity > 0 ? totalCost / quantity : 0;
+
+                totalMaterial += materialCost;
+                totalLabor += laborCost;
+                totalOperational += operationalCost;
+                totalProduction += quantity;
+                totalBiaya += totalCost;
+                totalHppPerUnit += hppPerUnit;
+
+                const row = document.createElement('tr');
+                row.className = 'hover:bg-gray-50 transition duration-150';
+                row.innerHTML = `
+                    <td class="px-6 py-4 text-sm text-gray-600">${formatDate(item.date)}</td>
+                    <td class="px-6 py-4 text-sm font-bold text-gray-700">${item.product || '-'}</td>
+                    <td class="px-6 py-4 text-sm text-gray-600">Rp ${formatRupiah(materialCost)}</td>
+                    <td class="px-6 py-4 text-sm text-gray-600">Rp ${formatRupiah(laborCost)}</td>
+                    <td class="px-6 py-4 text-sm text-gray-600">Rp ${formatRupiah(operationalCost)}</td>
+                    <td class="px-6 py-4 text-sm text-gray-600">${formatRupiah(quantity)} unit</td>
+                    <td class="px-6 py-4 text-sm font-black text-primary-700">Rp ${formatRupiah(totalCost)}</td>
+                    <td class="px-6 py-4 text-sm font-black text-emerald-700">Rp ${formatRupiah(hppPerUnit)}</td>
+                    <td class="px-6 py-4 text-right">
+                        <div class="flex items-center justify-end gap-2">
+                            <button onclick="openHppModal('${item.id}')" class="p-1.5 bg-amber-50 hover:bg-amber-100 text-amber-700 rounded-lg transition" title="Edit HPP">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" /></svg>
+                            </button>
+                            <button onclick="deleteHpp('${item.id}')" class="p-1.5 bg-red-50 hover:bg-red-100 text-red-600 rounded-lg transition" title="Hapus HPP">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862A2 2 0 015 7m5 4v6m4-6v6m1-10V4H9v3" /></svg>
+                            </button>
+                        </div>
+                    </td>
+                `;
+                body.appendChild(row);
+            });
+
+            document.getElementById('hpp-material-total').innerText = 'Rp ' + formatRupiah(totalMaterial);
+            document.getElementById('hpp-labor-total').innerText = 'Rp ' + formatRupiah(totalLabor);
+            document.getElementById('hpp-operational-total').innerText = 'Rp ' + formatRupiah(totalOperational);
+            document.getElementById('hpp-production-total').innerText = String(totalProduction) + ' Unit';
+            document.getElementById('hpp-total').innerText = 'Rp ' + formatRupiah(totalBiaya);
+            document.getElementById('hpp-count').innerText = String(hppReports.length);
+            document.getElementById('hpp-average').innerText = 'Rp ' + formatRupiah(hppReports.length ? totalHppPerUnit / hppReports.length : 0);
+        }
+
+        function openHppModal(hppId = null) {
+            const modal = document.getElementById('modal-hpp');
+            const form = document.getElementById('hpp-form');
+            const title = document.getElementById('modal-hpp-title');
+            form.reset();
+            document.getElementById('hpp-id').value = '';
+            document.getElementById('hpp-date').value = new Date().toISOString().split('T')[0];
+
+            if (hppId) {
+                const item = hppReports.find(x => x.id === hppId);
+                if (item) {
+                    title.innerText = 'Edit Laporan HPP';
+                    document.getElementById('hpp-id').value = item.id;
+                    document.getElementById('hpp-date').value = item.date;
+                    document.getElementById('hpp-product').value = item.product || '';
+                    document.getElementById('hpp-material-cost').value = item.materialCost || 0;
+                    document.getElementById('hpp-labor-cost').value = item.laborCost || 0;
+                    document.getElementById('hpp-operational-cost').value = item.operationalCost || 0;
+                    document.getElementById('hpp-quantity').value = item.quantity || 1;
+                }
+            } else {
+                title.innerText = 'Tambah Laporan HPP';
+            }
+
+            modal.classList.remove('hidden');
+        }
+
+        function closeHppModal() {
+            document.getElementById('modal-hpp').classList.add('hidden');
+        }
+
+        function saveHpp(event) {
+            event.preventDefault();
+            const id = document.getElementById('hpp-id').value;
+            const date = document.getElementById('hpp-date').value;
+            const product = document.getElementById('hpp-product').value.trim();
+            const materialCost = Number(document.getElementById('hpp-material-cost').value || 0);
+            const laborCost = Number(document.getElementById('hpp-labor-cost').value || 0);
+            const operationalCost = Number(document.getElementById('hpp-operational-cost').value || 0);
+            const quantity = Number(document.getElementById('hpp-quantity').value || 0);
+
+            if (!date || !product || materialCost < 0 || laborCost < 0 || operationalCost < 0 || quantity <= 0) {
+                showToast('Isi semua data HPP yang dibutuhkan, termasuk jumlah produksi yang valid.');
+                return;
+            }
+
+            const totalCost = materialCost + laborCost + operationalCost;
+            const hppPerUnit = quantity > 0 ? totalCost / quantity : 0;
+
+            if (id) {
+                const index = hppReports.findIndex(x => x.id === id);
+                if (index !== -1) {
+                    hppReports[index] = { ...hppReports[index], date, product, materialCost, laborCost, operationalCost, quantity, totalCost, hppPerUnit };
+                    showToast('Laporan HPP berhasil diperbarui.');
+                }
+            } else {
+                hppReports.unshift({ id: 'HPP-' + String(Date.now()).slice(-4), date, product, materialCost, laborCost, operationalCost, quantity, totalCost, hppPerUnit });
+                showToast('Laporan HPP berhasil ditambahkan.');
+            }
+
+            closeHppModal();
+            saveAllToLocalStorage();
+            renderMonthlyReportSummary();
+            renderHppTable();
+        }
+
+        function deleteHpp(id) {
+            if (!confirm('Apakah Anda yakin ingin menghapus laporan HPP ini?')) return;
+            hppReports = hppReports.filter(x => x.id !== id);
+            saveAllToLocalStorage();
+            renderMonthlyReportSummary();
+            renderHppTable();
+            showToast('Laporan HPP dihapus.');
+        }
+
+        function filterReportData() {
+            const start = document.getElementById('report-filter-start').value;
+            const end = document.getElementById('report-filter-end').value;
+
+            if (!start && !end) {
+                renderReportsTable(reports);
+                renderMonthlyReportSummary(reports, hppReports);
+                renderDashboardStats();
+                return;
+            }
+
+            const startDate = start ? new Date(`${start}T00:00:00`) : null;
+            const endDate = end ? new Date(`${end}T23:59:59`) : null;
+
+            const filteredReports = reports.filter(item => {
+                const itemDate = new Date(`${item.date}T00:00:00`);
+                const afterStart = !startDate || itemDate >= startDate;
+                const beforeEnd = !endDate || itemDate <= endDate;
+                return afterStart && beforeEnd;
+            });
+
+            const filteredHpp = hppReports.filter(item => {
+                const itemDate = new Date(`${item.date}T00:00:00`);
+                const afterStart = !startDate || itemDate >= startDate;
+                const beforeEnd = !endDate || itemDate <= endDate;
+                return afterStart && beforeEnd;
+            });
+
+            renderReportsTable(filteredReports);
+            renderMonthlyReportSummary(filteredReports, filteredHpp);
+            renderDashboardStats(filteredReports);
+            showToast('Data laporan difilter berdasarkan tanggal yang dipilih.');
+        }
+
+        function resetReportFilter() {
+            document.getElementById('report-filter-start').value = '';
+            document.getElementById('report-filter-end').value = '';
+            renderReportsTable(reports);
+            renderMonthlyReportSummary(reports, hppReports);
+            renderDashboardStats();
+            showToast('Filter tanggal direset.');
+        }
+
+        function renderDashboardStats() {
+            const todayStr = new Date().toISOString().split('T')[0];
+            const todaySalesTotal = transactions
+                .filter(tx => tx.date === todayStr)
+                .reduce((sum, tx) => sum + tx.total, 0);
+
+            document.getElementById('stat-sales-today').innerText = "Rp " + formatRupiah(todaySalesTotal);
+            document.getElementById('stat-customers').innerText = customers.length + " Pelanggan";
+            document.getElementById('stat-products').innerText = products.length + " Furniture";
+            document.getElementById('stat-transactions').innerText = transactions.length + " Selesai";
+
+            const reportData = arguments[0] || reports;
+
+            // Re-calculate Kas / Lap Stats
+            const totalIncome = reportData
+                .filter(r => r.type === 'Pendapatan')
+                .reduce((sum, r) => sum + r.amount, 0);
+            
+            const totalExpense = reportData
+                .filter(r => r.type === 'Pengeluaran')
+                .reduce((sum, r) => sum + r.amount, 0);
+
+            const netProfit = totalIncome - totalExpense;
+
+            document.getElementById('rep-stat-income').innerText = "Rp " + formatRupiah(totalIncome);
+            document.getElementById('rep-stat-expense').innerText = "Rp " + formatRupiah(totalExpense);
+            document.getElementById('rep-stat-profit').innerText = "Rp " + formatRupiah(netProfit);
+        }
+
+        function initChart() {
+            const ctx = document.getElementById('salesChart').getContext('2d');
+            if (chartInstance) {
+                chartInstance.destroy();
+            }
+
+            chartInstance = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun'],
+                    datasets: [{
+                        label: 'Laba Bersih Toko (Rp)',
+                        data: [15000000, 24000000, 18500000, 32000000, 45000000, 76500000],
+                        borderColor: '#8c6239',
+                        backgroundColor: 'rgba(140, 98, 57, 0.08)',
+                        borderWidth: 3,
+                        fill: true,
+                        tension: 0.4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            grid: { color: 'rgba(243, 244, 246, 1)' },
+                            ticks: {
+                                callback: function(val) { return 'Rp ' + val / 1000000 + 'M'; }
+                            }
+                        },
+                        x: { grid: { display: false } }
+                    }
+                }
+            });
+        }
+
+        // --- 7. MANAJEMEN PRODUK CRUD ---
+        function renderProductsTable() {
+            const body = document.getElementById('product-table-body');
+            if (!body) return;
+            body.innerHTML = "";
+
+            products.forEach(p => {
+                const stockLeft = p.initialStock - p.sold;
+                let statusBadge = `<span class="bg-emerald-50 text-emerald-700 text-xs px-3 py-1 rounded-full font-bold border border-emerald-100">Stok Aman</span>`;
+                
+                if (stockLeft <= 0) {
+                    statusBadge = `<span class="bg-red-50 text-red-700 text-xs px-3 py-1 rounded-full font-bold border border-red-100">Habis</span>`;
+                } else if (stockLeft <= 3) {
+                    statusBadge = `<span class="bg-amber-50 text-amber-700 text-xs px-3 py-1 rounded-full font-bold border border-amber-100">Menipis</span>`;
+                }
+
+                const row = document.createElement('tr');
+                row.className = "hover:bg-gray-50 transition duration-150";
+                row.innerHTML = `
+                    <td class="px-6 py-4">
+                        <img src="${p.image}" alt="${p.name}" class="w-12 h-12 object-cover rounded-xl shadow-sm border border-gray-100">
+                    </td>
+                    <td class="px-6 py-4">
+                        <span class="font-bold text-gray-800 text-sm block">${p.name}</span>
+                        <span class="text-xs text-gray-400">ID: PROD-${p.id}</span>
+                    </td>
+                    <td class="px-6 py-4">
+                        <span class="text-xs font-semibold text-gray-600 block">${p.category}</span>
+                        <span class="text-[10px] text-gray-400">Bahan: ${p.material || 'Tidak diset'}</span>
+                    </td>
+                    <td class="px-6 py-4 text-sm font-bold text-gray-800">Rp ${formatRupiah(p.price)}</td>
+                    <td class="px-6 py-4 text-xs font-semibold text-primary-600">${p.warranty || 'Tidak Ada'}</td>
+                    <td class="px-6 py-4 text-sm font-semibold text-gray-600">${p.initialStock} unit</td>
+                    <td class="px-6 py-4 text-sm font-bold text-amber-600">${p.sold} unit</td>
+                    <td class="px-6 py-4 text-sm font-black text-primary-700">${stockLeft} unit</td>
+                    <td class="px-6 py-4">${statusBadge}</td>
+                    <td class="px-6 py-4 text-right">
+                        <div class="flex items-center justify-end gap-2">
+                            <button onclick="openProductModal('${p.id}')" class="p-1.5 bg-amber-50 hover:bg-amber-100 text-amber-700 rounded-lg transition" title="Edit Furniture">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" /></svg>
+                            </button>
+                            <button onclick="deleteProduct('${p.id}')" class="p-1.5 bg-red-50 hover:bg-red-100 text-red-600 rounded-lg transition" title="Hapus Furniture">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862A2 2 0 015 7m5 4v6m4-6v6m1-10V4H9v3" /></svg>
+                            </button>
+                        </div>
+                    </td>
+                `;
+                body.appendChild(row);
+            });
+        }
+
+        function previewProductImage(event) {
+            const fileInput = event.target;
+            const previewImg = document.getElementById('product-image-preview');
+            const previewContainer = document.getElementById('product-image-preview-container');
+            const hiddenInput = document.getElementById('product-image');
+            
+            if (fileInput.files && fileInput.files[0]) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    hiddenInput.value = e.target.result;
+                    previewImg.src = e.target.result;
+                    previewContainer.classList.remove('hidden');
+                };
+                reader.readAsDataURL(fileInput.files[0]);
+            }
+        }
+
+        function openProductModal(prodId = null) {
+            const modal = document.getElementById('modal-product');
+            const title = document.getElementById('modal-product-title');
+            
+            document.getElementById('product-form').reset();
+            document.getElementById('product-id').value = "";
+            document.getElementById('product-image-file').value = "";
+            
+            const previewContainer = document.getElementById('product-image-preview-container');
+            const previewImg = document.getElementById('product-image-preview');
+
+            if (prodId) {
+                title.innerText = "Edit Furniture";
+                const p = products.find(prod => prod.id === prodId);
+                if (p) {
+                    document.getElementById('product-id').value = p.id;
+                    document.getElementById('product-name').value = p.name;
+                    document.getElementById('product-category').value = p.category;
+                    document.getElementById('product-material').value = p.material || "";
+                    document.getElementById('product-price').value = p.price;
+                    document.getElementById('product-warranty').value = p.warranty || "Tidak Ada";
+                    document.getElementById('product-stock').value = p.initialStock;
+                    document.getElementById('product-sold').value = p.sold;
+                    document.getElementById('product-image').value = p.image;
+                    
+                    if (p.image) {
+                        previewImg.src = p.image;
+                        previewContainer.classList.remove('hidden');
+                    } else {
+                        previewContainer.classList.add('hidden');
+                    }
+                }
+            } else {
+                title.innerText = "Tambah Furniture Baru";
+                previewContainer.classList.add('hidden');
+                previewImg.src = "";
+            }
+            modal.classList.remove('hidden');
+        }
+
+        function closeProductModal() {
+            document.getElementById('modal-product').classList.add('hidden');
+        }
+
+        // --- 8. DATA PELANGGAN CRUD ---
+        function renderCustomersTable() {
+            const body = document.getElementById('customer-table-body');
+            body.innerHTML = "";
+
+            customers.forEach(c => {
+                const row = document.createElement('tr');
+                row.className = "hover:bg-gray-50 transition duration-150";
+                row.innerHTML = `
+                    <td class="px-6 py-4">
+                        <span class="font-bold text-gray-800 text-sm block">${c.name}</span>
+                        <span class="text-xs text-gray-400">${c.email}</span>
+                        <span class="text-[9px] text-gray-400">ID: CUST-${c.id}</span>
+                    </td>
+                    <td class="px-6 py-4 text-sm font-semibold text-gray-600">${c.phone}</td>
+                    <td class="px-6 py-4 text-xs text-gray-500 max-w-xs truncate" title="${c.address}">${c.address}</td>
+                    <td class="px-6 py-4 text-xs font-semibold text-gray-400">${formatDate(c.date)}</td>
+                    <td class="px-6 py-4 text-sm font-extrabold text-primary-600">Rp ${formatRupiah(c.spend)}</td>
+                    <td class="px-6 py-4 text-right">
+                        <div class="flex items-center justify-end gap-2">
+                            <button onclick="openCustomerModal('${c.id}')" class="p-1.5 bg-amber-50 hover:bg-amber-100 text-amber-700 rounded-lg transition" title="Edit Pelanggan">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" /></svg>
+                            </button>
+                            <button onclick="deleteCustomer('${c.id}')" class="p-1.5 bg-red-50 hover:bg-red-100 text-red-600 rounded-lg transition" title="Hapus Pelanggan">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862A2 2 0 015 7m5 4v6m4-6v6m1-10V4H9v3" /></svg>
+                            </button>
+                        </div>
+                    </td>
+                `;
+                body.appendChild(row);
+            });
+        }
+
+        function filterCustomerTable() {
+            const query = document.getElementById('search-customer').value.toLowerCase();
+            const rows = document.querySelectorAll('#customer-table-body tr');
+
+            rows.forEach(row => {
+                const text = row.innerText.toLowerCase();
+                if (text.includes(query)) {
+                    row.classList.remove('hidden');
+                } else {
+                    row.classList.add('hidden');
+                }
+            });
+        }
+
+        function openCustomerModal(custId = null, productContext = null) {
+            const modal = document.getElementById('modal-customer');
+            const title = document.getElementById('modal-customer-title');
+            const note = document.getElementById('customer-note');
+            const interestField = document.getElementById('customer-interest');
+            
+            document.getElementById('customer-form').reset();
+            document.getElementById('customer-id').value = "";
+            interestField.value = "";
+
+            if (custId) {
+                title.innerText = "Edit Data Pelanggan";
+                note.innerText = "Ubah data pelanggan yang sudah ada.";
+                const c = customers.find(cust => cust.id === custId);
+                if (c) {
+                    document.getElementById('customer-id').value = c.id;
+                    document.getElementById('customer-name').value = c.name;
+                    document.getElementById('customer-email').value = c.email || "";
+                    document.getElementById('customer-phone').value = c.phone;
+                    document.getElementById('customer-date').value = c.date;
+                    document.getElementById('customer-address').value = c.address;
+                }
+            } else {
+                if (productContext) {
+                    title.innerText = "Isi Form Pemesanan Furniture";
+                    note.innerText = "Isi data pemesan untuk " + productContext.name + " (Rp " + formatRupiah(productContext.price) + "). Setelah disimpan, data akan masuk ke daftar pelanggan.";
+                    interestField.value = productContext.name + ' | ' + productContext.category + ' | Rp ' + formatRupiah(productContext.price);
+                } else {
+                    title.innerText = "Tambah Pelanggan Baru";
+                    note.innerText = "Isi data di bawah ini terlebih dahulu, lalu simpan agar calon pelanggan masuk ke daftar pelanggan.";
+                }
+            }
+            modal.classList.remove('hidden');
+        }
+
+        function closeCustomerModal() {
+            document.getElementById('modal-customer').classList.add('hidden');
+        }
+
+        function saveCustomer(event) {
+            event.preventDefault();
+            const id = document.getElementById('customer-id').value;
+            const name = document.getElementById('customer-name').value.trim();
+            const email = document.getElementById('customer-email').value.trim();
+            const phone = document.getElementById('customer-phone').value.trim();
+            const date = document.getElementById('customer-date').value;
+            const address = document.getElementById('customer-address').value.trim();
+            const interest = document.getElementById('customer-interest').value.trim();
+
+            if (!name || !email || !phone || !date || !address) {
+                showToast('Isi semua data pelanggan terlebih dahulu sebelum menyimpan.');
+                return;
+            }
+
+            const addressWithInterest = interest ? (address + ' | Minat: ' + interest) : address;
+
+            if (id) {
+                const index = customers.findIndex(c => c.id === id);
+                if (index !== -1) {
+                    customers[index] = { ...customers[index], name, email, phone, date, address: addressWithInterest };
+                    showToast("Profil pelanggan berhasil diperbarui!");
+                }
+            } else {
+                const newId = String(customers.length + 101);
+                customers.unshift({ id: newId, name, email, phone, date, address: addressWithInterest, spend: 0 });
+                showToast("Data pelanggan berhasil ditambahkan setelah form diisi.");
+            }
+
+            closeCustomerModal();
+            saveAllToLocalStorage();
+            renderCustomersTable();
+            renderDashboardStats();
+        }
+
+        function deleteCustomer(id) {
+            if (confirm("Apakah anda yakin ingin menghapus data pelanggan ini?")) {
+                customers = customers.filter(c => c.id !== id);
+                saveAllToLocalStorage();
+                renderCustomersTable();
+                renderDashboardStats();
+                showToast("Pelanggan berhasil dihapus.");
+            }
+        }
+
+        // --- 9. DATA TRANSAKSI & PENJUALAN ---
+        function renderTransactionsTable(dataFiltered = null) {
+            const body = document.getElementById('transaction-table-body');
+            body.innerHTML = "";
+
+            const targetData = dataFiltered || transactions;
+
+            targetData.forEach(tx => {
+                const row = document.createElement('tr');
+                row.className = "hover:bg-gray-50 transition duration-150";
+                row.innerHTML = `
+                    <td class="px-6 py-4 font-bold text-gray-800 text-sm">${tx.id}</td>
+                    <td class="px-6 py-4 font-semibold text-gray-700 text-sm">${tx.customerName}</td>
+                    <td class="px-6 py-4 text-xs font-semibold text-gray-500">${formatDate(tx.date)}</td>
+                    <td class="px-6 py-4">
+                        <span class="text-sm font-bold text-gray-800 block">${tx.productName}</span>
+                        <span class="text-xs text-gray-400">${tx.qty} unit x Rp ${formatRupiah(tx.price)}</span>
+                    </td>
+                    <td class="px-6 py-4 text-xs font-bold text-primary-600">${tx.payment || 'Transfer'}</td>
+                    <td class="px-6 py-4 text-sm font-black text-gray-800">Rp ${formatRupiah(tx.total)}</td>
+                    <td class="px-6 py-4 text-right">
+                        <button onclick="previewInvoice('${tx.id}')" class="px-3.5 py-1.5 bg-primary-50 hover:bg-primary-100 text-primary-700 font-bold text-xs rounded-lg transition duration-150">
+                            Cetak Nota
+                        </button>
+                    </td>
+                `;
+                body.appendChild(row);
+            });
+        }
+
+        function openTransactionModal() {
+            const modal = document.getElementById('modal-transaction');
+            document.getElementById('transaction-form').reset();
+
+            // Load Customers Dropdown
+            const selectCust = document.getElementById('trans-customer-id');
+            selectCust.innerHTML = "";
+            customers.forEach(c => {
+                selectCust.innerHTML += `<option value="${c.id}">${c.name} (${c.phone})</option>`;
+            });
+
+            // Load Products Dropdown
+            const selectProd = document.getElementById('trans-product-id');
+            selectProd.innerHTML = "";
+            products.forEach(p => {
+                const stockLeft = p.initialStock - p.sold;
+                selectProd.innerHTML += `<option value="${p.id}">${p.name} - Sisa: ${stockLeft} unit (Rp ${formatRupiah(p.price)})</option>`;
+            });
+
+            updatePriceCalculation();
+            modal.classList.remove('hidden');
+        }
+
+        function closeTransactionModal() {
+            document.getElementById('modal-transaction').classList.add('hidden');
+        }
+
+        function updatePriceCalculation() {
+            const prodId = document.getElementById('trans-product-id').value;
+            const qty = parseInt(document.getElementById('trans-qty').value) || 1;
+            
+            const product = products.find(p => p.id === prodId);
+            if (product) {
+                const total = product.price * qty;
+                document.getElementById('trans-calc-detail').innerText = `Rp ${formatRupiah(product.price)} x ${qty} unit`;
+                document.getElementById('trans-calc-total').innerText = `Rp ${formatRupiah(total)}`;
+            }
+        }
+
+        function saveTransaction(event) {
+            event.preventDefault();
+            const customerId = document.getElementById('trans-customer-id').value;
+            const productId = document.getElementById('trans-product-id').value;
+            const qty = parseInt(document.getElementById('trans-qty').value);
+            const payment = document.getElementById('trans-payment').value;
+            const date = document.getElementById('trans-date').value;
+
+            const product = products.find(p => p.id === productId);
+            const customer = customers.find(c => c.id === customerId);
+
+            if (!product || !customer) return;
+
+            const currentStock = product.initialStock - product.sold;
+            if (qty > currentStock) {
+                alert(`Stok tidak memadai! Sisa stok untuk ${product.name} hanyalah ${currentStock} unit.`);
+                return;
+            }
+
+            // Deduct stock, increase sold counter
+            product.sold += qty;
+
+            // Add to customer's spend record
+            const grandTotal = product.price * qty;
+            customer.spend += grandTotal;
+
+            // Generate Tx ID
+            const txId = "TX-" + date.replace(/-/g, "") + String(Math.floor(Math.random() * 900 + 100));
+            
+            // Add transaction object
+            const newTx = {
+                id: txId,
+                customerId,
+                customerName: customer.name,
+                productId,
+                productName: product.name,
+                qty,
+                price: product.price,
+                total: grandTotal,
+                date,
+                payment
+            };
+            transactions.push(newTx);
+
+            // AUTO-LOG to financial reports
+            const reportId = "REP-" + String(reports.length + 1);
+            reports.push({
+                id: reportId,
+                date,
+                category: "Hasil Penjualan",
+                description: `Kas Masuk Transaksi ${txId} (${customer.name})`,
+                type: "Pendapatan",
+                amount: grandTotal
+            });
+
+            closeTransactionModal();
+            saveAllToLocalStorage();
+            renderDashboardStats();
+            renderProductsTable();
+            renderCustomersTable();
+            renderTransactionsTable();
+            renderReportsTable();
+            showToast("Transaksi Penjualan Sukses dicatat & Stok berkurang!");
+        }
+
+        function filterTransactions() {
+            const start = document.getElementById('filter-start-date').value;
+            const end = document.getElementById('filter-end-date').value;
+
+            if (!start || !end) {
+                alert("Harap tentukan tanggal awal dan tanggal akhir filter.");
+                return;
+            }
+
+            const filtered = transactions.filter(tx => tx.date >= start && tx.date <= end);
+            renderTransactionsTable(filtered);
+        }
+
+        function resetTransactionFilters() {
+            document.getElementById('filter-start-date').value = "";
+            document.getElementById('filter-end-date').value = "";
+            renderTransactionsTable();
+        }
+
+        // --- 10. LAPORAN KEUANGAN CRUD (COMPLETE IMPLEMENTATION) ---
+        function renderReportsTable(filteredReports = reports) {
+            const body = document.getElementById('report-table-body');
+            body.innerHTML = "";
+
+            filteredReports.forEach(r => {
+                const typeBadge = r.type === 'Pendapatan' 
+                    ? `<span class="bg-emerald-50 text-emerald-700 text-[10px] font-extrabold px-2.5 py-1 rounded-full border border-emerald-100">Pendapatan (Kas Masuk)</span>`
+                    : `<span class="bg-red-50 text-red-600 text-[10px] font-extrabold px-2.5 py-1 rounded-full border border-red-100">Pengeluaran (Biaya)</span>`;
+
+                const amountText = r.type === 'Pendapatan'
+                    ? `<span class="text-emerald-600 font-extrabold text-sm">+ Rp ${formatRupiah(r.amount)}</span>`
+                    : `<span class="text-red-500 font-extrabold text-sm">- Rp ${formatRupiah(r.amount)}</span>`;
+
+                const row = document.createElement('tr');
+                row.className = "hover:bg-gray-50 transition duration-150";
+                row.innerHTML = `
+                    <td class="px-6 py-4 text-xs font-semibold text-gray-500">${formatDate(r.date)}</td>
+                    <td class="px-6 py-4 text-xs font-bold text-gray-600">${r.category}</td>
+                    <td class="px-6 py-4 text-xs text-gray-700 font-medium max-w-xs truncate" title="${r.description}">${r.description}</td>
+                    <td class="px-6 py-4">${typeBadge}</td>
+                    <td class="px-6 py-4">${amountText}</td>
+                    <td class="px-6 py-4 text-right">
+                        <div class="flex items-center justify-end gap-2">
+                            <button onclick="viewReportDetail('${r.id}')" class="p-1.5 bg-blue-50 hover:bg-blue-100 text-blue-600 rounded-lg transition" title="Lihat Detail">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" /></svg>
+                            </button>
+                            <button onclick="openReportModal('${r.id}')" class="p-1.5 bg-amber-50 hover:bg-amber-100 text-amber-700 rounded-lg transition" title="Edit Laporan">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" /></svg>
+                            </button>
+                            <button onclick="deleteReport('${r.id}')" class="p-1.5 bg-red-50 hover:bg-red-100 text-red-600 rounded-lg transition" title="Hapus Laporan">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862A2 2 0 015 7m5 4v6m4-6v6m1-10V4H9v3" /></svg>
+                            </button>
+                        </div>
+                    </td>
+                `;
+                body.appendChild(row);
+            });
+        }
+
+        function openReportModal(reportId = null) {
+            const modal = document.getElementById('modal-report');
+            const title = document.getElementById('modal-report-title');
+            const form = document.getElementById('report-form');
+
+            form.reset();
+            document.getElementById('report-id').value = "";
+            document.getElementById('report-date').value = new Date().toISOString().split('T')[0];
+
+            if (reportId) {
+                const report = reports.find(item => item.id === reportId);
+                if (report) {
+                    title.innerText = 'Edit Laporan Keuangan';
+                    document.getElementById('report-id').value = report.id;
+                    document.getElementById('report-description').value = report.description;
+                    document.getElementById('report-type').value = report.type;
+                    document.getElementById('report-category').value = report.category;
+                    document.getElementById('report-amount').value = report.amount;
+                    document.getElementById('report-date').value = report.date;
+                }
+            } else {
+                title.innerText = 'Catat Laporan Keuangan';
+            }
+
+            modal.classList.remove('hidden');
+        }
+
+        function closeReportModal() {
+            document.getElementById('modal-report').classList.add('hidden');
+        }
+
+        function saveProduct(event) {
+            event.preventDefault();
+            const id = document.getElementById('product-id').value;
+            const name = document.getElementById('product-name').value;
+            const category = document.getElementById('product-category').value;
+            const material = document.getElementById('product-material').value;
+            const price = parseInt(document.getElementById('product-price').value);
+            const warranty = document.getElementById('product-warranty').value;
+            const stock = parseInt(document.getElementById('product-stock').value);
+            const sold = parseInt(document.getElementById('product-sold').value) || 0;
+            let image = document.getElementById('product-image').value.trim();
+
+            if (!image) {
+                image = "https://images.unsplash.com/photo-1524758631624-e2822e304c36?auto=format&fit=crop&q=80&w=200";
+            }
+
+            if (id) {
+                const index = products.findIndex(p => p.id === id);
+                if (index !== -1) {
+                    products[index] = { ...products[index], name, category, material, price, warranty, initialStock: stock, sold, image };
+                    showToast("Data furniture diperbarui!");
+                }
+            } else {
+                const newId = String(products.length + 1);
+                products.push({ id: newId, name, category, material, price, warranty, initialStock: stock, sold, image });
+                showToast("Furniture baru berhasil diunggah!");
+            }
+
+            closeProductModal();
+            saveAllToLocalStorage();
+            renderProductsTable();
+            renderDashboardStats();
+        }
+
+        function deleteProduct(id) {
+            if (confirm("Apakah anda yakin ingin menghapus produk furniture ini?")) {
+                products = products.filter(p => p.id !== id);
+                saveAllToLocalStorage();
+                renderProductsTable();
+                renderDashboardStats();
+                showToast("Furniture dihapus dari katalog.");
+            }
+        }
+
+        function saveReport(event) {
+            event.preventDefault();
+            const id = document.getElementById('report-id').value;
+            const description = document.getElementById('report-description').value;
+            const type = document.getElementById('report-type').value;
+            const category = document.getElementById('report-category').value;
+            const amount = parseInt(document.getElementById('report-amount').value);
+            const date = document.getElementById('report-date').value;
+
+            if (id) {
+                const index = reports.findIndex(r => r.id === id);
+                if (index !== -1) {
+                    reports[index] = { ...reports[index], description, type, category, amount, date };
+                    showToast("Laporan keuangan berhasil direvisi!");
+                }
+            } else {
+                const newId = "REP-" + String(reports.length + 1);
+                reports.push({ id: newId, date, category, description, type, amount });
+                showToast("Aliran kas keuangan baru berhasil dicatat!");
+            }
+
+            closeReportModal();
+            saveAllToLocalStorage();
+            renderReportsTable();
+            renderMonthlyReportSummary();
+            renderDashboardStats();
+        }
+
+        function deleteReport(id) {
+            if (confirm("Apakah anda yakin ingin menghapus data laporan keuangan ini dari sistem?")) {
+                reports = reports.filter(r => r.id !== id);
+                saveAllToLocalStorage();
+                renderReportsTable();
+                renderMonthlyReportSummary();
+                renderDashboardStats();
+                showToast("Laporan keuangan dihapus.");
+            }
+        }
+
+        function viewReportDetail(id) {
+            const r = reports.find(rep => rep.id === id);
+            if (!r) return;
+
+            document.getElementById('view-rep-desc').innerText = r.description;
+            document.getElementById('view-rep-cat').innerText = r.category;
+            document.getElementById('view-rep-date').innerText = formatDate(r.date);
+            document.getElementById('view-rep-amount').innerText = "Rp " + formatRupiah(r.amount);
+
+            const badge = document.getElementById('view-rep-type');
+            badge.innerText = r.type === 'Pendapatan' ? "Pendapatan (Kas Masuk)" : "Pengeluaran (Biaya)";
+            badge.className = r.type === 'Pendapatan'
+                ? "inline-block px-2.5 py-1 rounded-full text-[10px] font-bold mt-1 bg-emerald-50 text-emerald-700 border border-emerald-100"
+                : "inline-block px-2.5 py-1 rounded-full text-[10px] font-bold mt-1 bg-red-50 text-red-600 border border-red-100";
+
+            document.getElementById('modal-view-report').classList.remove('hidden');
+        }
+
+        function closeViewReportModal() {
+            document.getElementById('modal-view-report').classList.add('hidden');
+        }
+
+        function exportLaporanSimulated(period) {
+            showToast(`Mengekspor laporan keuangan PDF...`);
+            setTimeout(() => {
+                showToast(`Ekspor Berhasil! File Laporan_Keuangan_Furniture.pdf diunduh.`);
+            }, 1000);
+        }
+
+        // --- 12. INVOICE PREVIEW ---
+        function previewInvoice(txId) {
+            const tx = transactions.find(t => t.id === txId);
+            if (!tx) return;
+
+            const cust = customers.find(c => c.id === tx.customerId);
+
+            document.getElementById('inv-id').innerText = tx.id;
+            document.getElementById('inv-date').innerText = formatDate(tx.date);
+            document.getElementById('inv-cust-name').innerText = tx.customerName;
+            document.getElementById('inv-cust-phone').innerText = cust ? cust.phone : "-";
+            document.getElementById('inv-prod-name').innerText = tx.productName;
+            document.getElementById('inv-prod-qty').innerText = tx.qty;
+            document.getElementById('inv-prod-total').innerText = "Rp " + formatRupiah(tx.total);
+            document.getElementById('inv-grand-total').innerText = "Rp " + formatRupiah(tx.total);
+
+            document.getElementById('modal-invoice').classList.remove('hidden');
+        }
+
+        function closeInvoiceModal() {
+            document.getElementById('modal-invoice').classList.add('hidden');
+        }
+
+        // --- 13. SETTINGS SAVE ---
+        function saveSettings(event) {
+            event.preventDefault();
+            const name = document.getElementById('setting-store-name').value;
+            const addr = document.getElementById('setting-address').value;
+            const notif = document.getElementById('setting-notif').value;
+
+            localStorage.setItem('storeName', name);
+            localStorage.setItem('storeAddress', addr);
+            localStorage.setItem('storeNotif', notif);
+
+            document.getElementById('inv-store-name').innerText = name;
+            document.getElementById('inv-store-address').innerText = addr;
+
+            showToast("Pengaturan profil mebel furniture berhasil disimpan!");
+        }
+
+        // --- 14. ADVERTISING MODAL (PROMO) ---
+        function hubungiSales() {
+            document.getElementById('modal-sales').classList.remove('hidden');
+        }
+
+        function closeSalesModal() {
+            document.getElementById('modal-sales').classList.add('hidden');
+        }
+
+        // --- 15. UTILITIES ---
+        function formatRupiah(num) {
+            return new Intl.NumberFormat('id-ID').format(num);
+        }
+
+        function formatDate(dateString) {
+            const options = { year: 'numeric', month: 'long', day: 'numeric' };
+            return new Date(dateString).toLocaleDateString('id-ID', options);
+        }
+    </script>
+</body>
+</html>
